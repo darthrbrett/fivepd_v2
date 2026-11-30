@@ -38,6 +38,11 @@ public class CommandService : ICommandService
 
     private void OnHelpCommand(int source, List<object> args, string rawCommand)
     {
+        if (source <= 0)
+        {
+            return;
+        }
+
         var player = FPlayer.FromNetId(source).GetUnderlyingPlayer();
         player.TriggerEvent("chat:addMessage", new
         {
