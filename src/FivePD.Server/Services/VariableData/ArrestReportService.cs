@@ -11,6 +11,7 @@ namespace FivePD.Server.Services.VariableData;
 public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
 {
     private readonly IConfigService _configService;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ArrestReportService"/> class.
     /// </summary>
