@@ -33,10 +33,10 @@ public class PedTicketService : VariableDataBaseService<PedTicketSet>
             new CoreAttributes.PedHistoryId(new CoreAttributes.Options { Required = true }),
             new()
             {
-                Name = "CitationId",
-                Label = "Citation catalog",
-                DataType = VariableDataType.Integer,
-                Required = false,
+                Name = "CitationIds",
+                Label = "Citations",
+                DataType = VariableDataType.IntegerList,
+                Required = true,
                 ShowInGrid = true,
                 Options = new VariableDataAttribute.AttributeOptions
                 {
