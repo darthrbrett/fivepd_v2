@@ -207,6 +207,7 @@ public class CalloutDistributionService : ICalloutDistributionService, IInternal
         {
             filteredUnits = filteredUnits.Where(unit =>
                     unit.Players.Any(player => player.GetUnderlyingPlayer().Character.Position.DistanceToSquared(internalCallout.Callout.Location) <=
+                                               this._configService.GeneralConfig.Callout.DynamicDispatch.Radius *
                                                this._configService.GeneralConfig.Callout.DynamicDispatch.Radius))
                 .ToList();
         }
