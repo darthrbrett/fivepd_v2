@@ -16,6 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Prepare clean resource output
+        run: |
+          rm -rf ./build-public ./release
+          mkdir -p ./build-public
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -61,26 +66,50 @@ jobs:
         run: npm run build
 
       - name: Assemble FiveM resource
+        shell: bash
         run: |
-          test -f ./src/FivePD.Statics/fxmanifest.lua
-          test -d ./src/FivePD.Nui/dist/browser
+          set -euo pipefail
+          test -f ./build-public/fxmanifest.lua
+          test -f ./build-public/Libraries/FivePD.Client/FivePD.Client.net.dll
+          test -f ./build-public/Libraries/FivePD.Server/FivePD.Server.net.dll
+          test -d ./build-public/Libraries/FivePD.Client
+          test -d ./build-public/Libraries/FivePD.Server
+          test -d ./build-public/Config
+          test -d ./build-public/Localizations
+          test -f ./src/FivePD.Nui/dist/browser/index.html
+
           mkdir -p ./build-public/Libraries/FivePD.Nui
           cp -a ./src/FivePD.Nui/dist/browser/. ./build-public/Libraries/FivePD.Nui/
-          test -f ./build-public/fxmanifest.lua
+
+          # Test-only localization is useful in development but is not part of the live resource.
+          rm -f ./build-public/Localizations/en-US-TEST.json
+
+          # Strip debug symbols and browser source maps; keep runtime DLLs, dependencies, map tiles and UI assets.
+          find ./build-public -type f \( -name '*.pdb' -o -name '*.map' \) -delete
+
           test -f ./build-public/Libraries/FivePD.Nui/index.html
-          grep -q "Localizations/\*\*/\*" ./build-public/fxmanifest.lua
-          test -d ./build-public/Localizations
+          grep -q "Libraries/FivePD.Server/\*\*/\*" ./build-public/fxmanifest.lua
+          grep -q "Libraries/FivePD.Nui/\*\*/\*" ./build-public/fxmanifest.lua
+
           mkdir -p ./release/fivepd
           cp -a ./build-public/. ./release/fivepd/
+          test -f ./release/fivepd/fxmanifest.lua
+          test -f ./release/fivepd/Libraries/FivePD.Client/FivePD.Client.net.dll
+          test -f ./release/fivepd/Libraries/FivePD.Server/FivePD.Server.net.dll
+          test -f ./release/fivepd/Libraries/FivePD.Nui/index.html
+
+          echo "Packaged files: $(find ./release/fivepd -type f | wc -l)"
+          du -sh ./release/fivepd
           cd release
-          zip -qr FivePD-v2.0.0.zip fivepd
-          test -s FivePD-v2.0.0.zip
+          zip -qr FivePD-v2.0.1.zip fivepd
+          test -s FivePD-v2.0.1.zip
+          unzip -tq FivePD-v2.0.1.zip
 
       - name: Upload FivePD resource ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: FivePD-v2.0.0
-          path: ./release/FivePD-v2.0.0.zip
+          name: FivePD-v2.0.1
+          path: ./release/FivePD-v2.0.1.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -88,15 +117,21 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/development/v2-stabilization'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.0-community
-          name: FivePD v2.0.0 — Community Build
+          tag_name: v2.0.1-community
+          name: FivePD v2.0.1 — Lean Resource Package
           target_commitish: development/v2-stabilization
           prerelease: true
           generate_release_notes: true
           body: |
-            Community-maintained FiveM resource package built from the stabilization branch.
+            FivePD v2.0.1 community resource package.
 
-            **Install:** Download `FivePD-v2.0.0.zip`, extract the `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to `server.cfg`.
+            **Packaging improvements**
+            - Includes the built FivePD client and server runtime assemblies and dependencies.
+            - Includes the production MDT/NUI build, configuration, localizations, and required map assets.
+            - Excludes the test-only localization, debug symbols, browser source maps, and repository development files.
+            - Keeps the previous v2.0.0 release available for rollback.
 
-            This is a community build of an archived upstream project. Validate it on a test server and configure the database before production use.
-          files: ./release/FivePD-v2.0.0.zip
+            **Install:** Download `FivePD-v2.0.1.zip`, extract the `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to your `server.cfg`.
+
+            This is a community build from the stabilization branch. Validate it on a test server and configure the database before production use.
+          files: ./release/FivePD-v2.0.1.zip
