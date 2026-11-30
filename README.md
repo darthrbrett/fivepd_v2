@@ -1,13 +1,10 @@
 # FivePD v2.0
 
-> **[⬇ Download FivePD v2.0.2 — FiveM Resource](https://github.com/darthrbrett/fivepd_v2/releases/latest)**
+> **[⬇ Download FivePD v2.0.3 — FiveM Resource](https://github.com/darthrbrett/fivepd_v2/releases/download/v2.0.3-community/FivePD-v2.0.3.zip)**
 >
-> Open the latest release and download **FivePD-v2.0.2.zip**. Extract the `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to your `server.cfg`.
+> Download **FivePD-v2.0.3.zip**, extract the included `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to your `server.cfg`.
 >
-> This is a community build from the `development/v2-stabilization` branch. It is published as a prerelease while compatibility and runtime behavior are validated. Older builds remain available under [GitHub Releases](https://github.com/darthrbrett/fivepd_v2/releases). Please test on a backup/test server first.
-
-> Development has officially ceased.
-> This repository is maintained as an archive. The code is provided "as-is" for the community to fork and maintain independently. No further updates, support, or bug fixes will be provided.
+> This is a community build from the `development/v2-stabilization` branch. It is published as a prerelease while compatibility and runtime behavior are validated. **Test on a backup server before using it on a live server.** Older builds remain available under [GitHub Releases](https://github.com/darthrbrett/fivepd_v2/releases).
 
 > The commit history has been rewritten to remove sensitive data and standardize authorship.
 
@@ -17,7 +14,7 @@
 [https://drive.proton.me/urls/P75XQ2P3Q4#X6KjEU8HuXx0](https://drive.proton.me/urls/P75XQ2P3Q4#X6KjEU8HuXx0)
 
 ### v1.5.2
-[https://drive.proton.me/urls/FGQEJD9BFG#XsI50bN7KAbx](https://drive.proton.me/urls/GQEJD9BFG#XsI50bN7KAbx)
+[https://drive.proton.me/urls/FGQEJD9BFG#XsI50bN7KAbx](https://drive.proton.me/urls/FGQEJD9BFG#XsI50bN7KAbx)
 
 ### v1.5.2 Compatlayer fix
 [https://drive.proton.me/urls/QTAY4PTD2G#VrfUSzKLgyoK](https://drive.proton.me/urls/QTAY4PTD2G#VrfUSzKLgyoK)
