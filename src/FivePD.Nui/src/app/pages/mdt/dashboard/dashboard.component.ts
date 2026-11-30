@@ -77,6 +77,37 @@ export class DashboardComponent {
       accessorKey: 'UserCount',
       valueResolver: (item) => item.MaxUsers === 0 ? `${item.UserCount} / ${this._localization.translate('LABEL.NO_LIMIT')}` : `${item.UserCount} / ${item.MaxUsers}`,
     }),
+    new Column<Department>({
+      header: 'LABEL.ACTION.PLURAL',
+      actions: [
+        {
+          type: 'button',
+          label: 'ACTION.JOIN.TITLE',
+          show: department => !!this.user && this.user.User?.DepartmentId !== department.Id && !this.user.UnitCallsign,
+          onClick: department => {
+            this._departmentService.joinDepartment(department.Id).subscribe(res => {
+              if (res.Status) {
+                this._userService.refreshData();
+                this.departmentsCollation$.next({...this.departmentsCollation$.value});
+              }
+            });
+          },
+        },
+        {
+          type: 'button',
+          label: 'ACTION.LEAVE.TITLE',
+          show: department => !!this.user && this.user.User?.DepartmentId === department.Id && !this.user.UnitCallsign,
+          onClick: department => {
+            this._departmentService.leaveDepartment(department.Id).subscribe(res => {
+              if (res.Status) {
+                this._userService.refreshData();
+                this.departmentsCollation$.next({...this.departmentsCollation$.value});
+              }
+            });
+          },
+        },
+      ],
+    }),
   ];
 
   departmentsRowLinkResolver(item: Department): string {
