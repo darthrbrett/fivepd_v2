@@ -33,10 +33,10 @@ public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
             new CoreAttributes.PedHistoryIds(new CoreAttributes.Options { Required = true }),
             new()
             {
-                Name = "ChargeId",
-                Label = "Charge catalog",
-                DataType = VariableDataType.Integer,
-                Required = false,
+                Name = "ChargeIds",
+                Label = "Charges",
+                DataType = VariableDataType.IntegerList,
+                Required = true,
                 ShowInGrid = true,
                 Options = new VariableDataAttribute.AttributeOptions
                 {
@@ -55,10 +55,20 @@ public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
             },
             new()
             {
-                Name = "JailTimeMinutes",
-                Label = "Jail time (minutes)",
+                Name = "TotalFine",
+                Label = "Total fine ($)",
                 DataType = VariableDataType.Integer,
                 Required = false,
+                Readonly = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "JailTimeMinutes",
+                Label = "Total jail time (minutes)",
+                DataType = VariableDataType.Integer,
+                Required = false,
+                Readonly = true,
                 ShowInGrid = true,
             },
             new()
