@@ -14,6 +14,7 @@ using FivePD.Server.Interfaces.Lifecycle;
 using FivePD.Server.Models.Requests;
 using Newtonsoft.Json;
 using Serilog;
+using Cfx = CitizenFX.Core.Native;
 
 namespace FivePD.Server.Services;
 
@@ -85,7 +86,16 @@ public class LocalizationService : ILocalizationService, IOnInit
             locale = user.PreferredLanguage;
         }
 
-        this._networkEventService.TriggerEvent(player, guid, this.GetLocalization(locale));
+        var localization = this.GetLocalization(locale)
+            ?? this.GetLocalization(this._configService.GeneralConfig.DefaultLanguage)
+            ?? this.GetLocalization("en-US");
+
+        if (localization is null)
+        {
+            this._logger.Warning("No usable localization was found for player {Player}. Check the resource Localizations folder.", player.Name);
+        }
+
+        this._networkEventService.TriggerEvent(player, guid, localization);
     }
 
     [UIEvent(Events.Localization.GetAvailableLocalizations)]
@@ -96,26 +106,92 @@ public class LocalizationService : ILocalizationService, IOnInit
 
     private void LoadLocalizations()
     {
+        var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Localizations");
+
         try
         {
-            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Localizations");
-            var files = Directory.GetFiles(path, "*.json");
-            foreach (var file in files)
+            if (Directory.Exists(path))
             {
-                var fileName = Path.GetFileName(file);
-                var locale = fileName.Replace(".json", string.Empty);
-                var serializedLocalization = File.ReadAllText(Path.Combine(path, fileName));
-                var deserializeLocalization = JsonConvert.DeserializeObject(serializedLocalization);
-                var title = deserializeLocalization.GetValueByPath("TITLE");
-                this._availableLocalizations[locale] = title;
-                this._localizationCache[locale] = serializedLocalization;
+                foreach (var file in Directory.GetFiles(path, "*.json"))
+                {
+                    var fileName = Path.GetFileName(file);
+                    var locale = Path.GetFileNameWithoutExtension(file);
+                    this.CacheLocalization(locale, File.ReadAllText(file));
+                }
             }
-
-            this.UpdateLocalizationForPlayers();
+            else
+            {
+                this._logger.Warning("Localization directory was not found at {Path}. Trying resource-file fallback.", path);
+            }
         }
         catch (Exception e)
         {
-            this._logger.Warning("Could not load localizations: {Error}", e);
+            this._logger.Warning("Could not enumerate localization files at {Path}: {Error}", path, e);
+        }
+
+        // Resource-file loading is relative to the FiveM resource and remains reliable
+        // when the runtime's AppDomain base directory differs from the resource root.
+        var defaultLanguage = this._configService.GeneralConfig.DefaultLanguage;
+        this.EnsureLocalizationLoaded(defaultLanguage);
+        this.EnsureLocalizationLoaded("en-US");
+
+        if (this._localizationCache.Count == 0)
+        {
+            this._logger.Error("No localization files could be loaded. Verify that Localizations/en-US.json is included in the FiveM resource.");
+            return;
+        }
+
+        this._logger.Information("Loaded {LocalizationCount} localization file(s): {Localizations}",
+            this._localizationCache.Count,
+            string.Join(", ", this._localizationCache.Keys));
+
+        this.UpdateLocalizationForPlayers();
+    }
+
+    private void EnsureLocalizationLoaded(string locale)
+    {
+        if (string.IsNullOrWhiteSpace(locale) || this._localizationCache.ContainsKey(locale))
+        {
+            return;
+        }
+
+        try
+        {
+            var content = Cfx.API.LoadResourceFile(Cfx.API.GetCurrentResourceName(), $"Localizations/{locale}.json");
+            if (!string.IsNullOrWhiteSpace(content))
+            {
+                this.CacheLocalization(locale, content);
+            }
+        }
+        catch (Exception e)
+        {
+            this._logger.Warning("Could not load localization {Locale} through the resource API: {Error}", locale, e);
+        }
+    }
+
+    private void CacheLocalization(string locale, string serializedLocalization)
+    {
+        if (string.IsNullOrWhiteSpace(serializedLocalization))
+        {
+            return;
+        }
+
+        try
+        {
+            var deserializeLocalization = JsonConvert.DeserializeObject(serializedLocalization);
+            var title = deserializeLocalization.GetValueByPath("TITLE");
+            if (title is null)
+            {
+                this._logger.Warning("Localization {Locale} does not contain a TITLE value and was skipped.", locale);
+                return;
+            }
+
+            this._availableLocalizations[locale] = title.ToString();
+            this._localizationCache[locale] = serializedLocalization;
+        }
+        catch (Exception e)
+        {
+            this._logger.Warning("Could not parse localization {Locale}: {Error}", locale, e);
         }
     }
 
@@ -129,7 +205,14 @@ public class LocalizationService : ILocalizationService, IOnInit
                 continue;
             }
 
-            player.TriggerEvent(Events.UI.Player.LocalizationChange, this._localizationCache[user.PreferredLanguage]);
+            var localization = this.GetLocalization(user.PreferredLanguage)
+                ?? this.GetLocalization(this._configService.GeneralConfig.DefaultLanguage)
+                ?? this.GetLocalization("en-US");
+
+            if (localization is not null)
+            {
+                player.TriggerEvent(Events.UI.Player.LocalizationChange, localization);
+            }
         }
     }
 }
