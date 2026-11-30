@@ -26,7 +26,7 @@ export class MapHandler {
     minZoom: this.defaultZoom,
     maxZoom: 5,
     id: 'styleAtlas map',
-    keepBuffer: 100,
+    keepBuffer: 2,
     noWrap: true,
   });
 
