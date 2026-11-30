@@ -223,9 +223,11 @@ export class VariableDataService {
         });
       }
 
-      // Replace enum index with value
+      // Replace catalog IDs with their configured labels.
       if (attr.Options?.Items) {
-        entityValue.value = attr.Options.Items[value];
+        entityValue.value = Array.isArray(value)
+          ? value.map(id => attr.Options!.Items[id] ?? `Unknown (${id})`).join(', ')
+          : attr.Options.Items[value];
       }
 
       // In case of strings replace empty value with a dash
