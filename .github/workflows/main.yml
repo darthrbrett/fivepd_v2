@@ -1,6 +1,7 @@
 name: main
 
 on:
+  workflow_dispatch:
   push:
     branches: ["master", "development/v2-stabilization"]
   pull_request:
