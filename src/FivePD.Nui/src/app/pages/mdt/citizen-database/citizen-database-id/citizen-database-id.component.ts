@@ -133,6 +133,10 @@ export class CitizenDatabaseIdComponent {
   }
 
   private getFormAttributes(setId: SetId, attributes: VariableDataAttribute[]): VariableDataAttribute[] {
+    if (setId !== CoreSetId.PedTicket && setId !== CoreSetId.ArrestReport) {
+      return attributes;
+    }
+
     const legacyAttribute = setId === CoreSetId.PedTicket ? 'CitationId' : 'ChargeId';
     const readonlyAttributes = setId === CoreSetId.PedTicket
       ? ['Offense', 'Fine']
@@ -146,6 +150,10 @@ export class CitizenDatabaseIdComponent {
   }
 
   private withCatalogValues(setId: SetId, values: Record<string, any>): Record<string, any> {
+    if (setId !== CoreSetId.PedTicket && setId !== CoreSetId.ArrestReport) {
+      return values;
+    }
+
     const attributes = this._variableDataService.getSetAttributes(setId) ?? [];
     const catalogName = setId === CoreSetId.PedTicket ? 'CitationIds' : 'ChargeIds';
     const options = attributes.find(attribute => attribute.Name === catalogName)?.Options?.Items ?? {};
