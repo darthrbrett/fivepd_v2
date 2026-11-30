@@ -78,7 +78,8 @@ export class CitizenDatabaseIdComponent {
     switchMap(([id]) => this._variableDataService.getEntities(CoreSetId.PedTicket, {PedHistoryId: id})),
     map(entities => entities.map(x => this._variableDataService.mapEntityValues({
       entity: x,
-      attributes: this._variableDataService.getSetAttributes(CoreSetId.PedTicket),
+      attributes: this._variableDataService.getSetAttributes(CoreSetId.PedTicket)
+        .filter(attribute => attribute.Name !== 'CitationId'),
     }))),
   );
 
@@ -98,7 +99,8 @@ export class CitizenDatabaseIdComponent {
     switchMap(id => this._variableDataService.getEntities(CoreSetId.ArrestReport, {PedHistoryIds: [id]})),
     map(entities => entities.map(x => this._variableDataService.mapEntityValues({
       entity: x,
-      attributes: this._variableDataService.getSetAttributes(CoreSetId.ArrestReport),
+      attributes: this._variableDataService.getSetAttributes(CoreSetId.ArrestReport)
+        .filter(attribute => attribute.Name !== 'ChargeId'),
     }))),
   );
 
