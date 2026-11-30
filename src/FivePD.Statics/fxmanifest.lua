@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 
 author 'FivePD'
-version '2.0.1'
+version '2.0.2'
 
 ui_page 'Libraries/FivePD.Nui/index.html'
 client_script 'Libraries/FivePD.Client/FivePD.Client.net.dll'
