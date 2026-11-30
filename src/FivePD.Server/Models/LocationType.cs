@@ -24,4 +24,24 @@ public enum LocationType
     /// A location where players can select their vehicle.
     /// </summary>
     VehicleSelector,
+
+    /// <summary>
+    /// A department's main station location.
+    /// </summary>
+    DepartmentStation,
+
+    /// <summary>
+    /// An officer spawn location for a department.
+    /// </summary>
+    DepartmentSpawn,
+
+    /// <summary>
+    /// A department vehicle garage location.
+    /// </summary>
+    DepartmentGarage,
+
+    /// <summary>
+    /// A department armory location.
+    /// </summary>
+    DepartmentArmory,
 }
