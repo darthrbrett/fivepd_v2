@@ -162,7 +162,6 @@ jobs:
         with:
           tag_name: v2.0.0-community
           name: FivePD v2.0.0 — Community Build
-          target_commitish: 2b8ad7dbf2bb2885b364be234ea23213da576d89
           prerelease: true
           overwrite_files: true
           files: ./restore/FivePD-v2.0.0.zip
