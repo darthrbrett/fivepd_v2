@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using FivePD.Server.Interfaces;
 using FivePD.Server.Interfaces.VariableData;
 using FivePD.Server.Models.VariableData;
 using FivePD.Server.Models.VariableData.Sets;
@@ -8,13 +10,16 @@ namespace FivePD.Server.Services.VariableData;
 /// <inheritdoc />
 public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
 {
+    private readonly IConfigService _configService;
     /// <summary>
     /// Initializes a new instance of the <see cref="ArrestReportService"/> class.
     /// </summary>
     /// <param name="variableDataService">The <see cref="IVariableDataService"/> to use.</param>
-    public ArrestReportService(IVariableDataService variableDataService)
+    /// <param name="configService">The server configuration service.</param>
+    public ArrestReportService(IVariableDataService variableDataService, IConfigService configService)
         : base(variableDataService)
     {
+        this._configService = configService;
     }
 
     /// <inheritdoc />
@@ -27,10 +32,32 @@ public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
             new CoreAttributes.PedHistoryIds(new CoreAttributes.Options { Required = true }),
             new()
             {
+                Name = "ChargeId",
+                Label = "Charge catalog",
+                DataType = VariableDataType.Integer,
+                Required = false,
+                ShowInGrid = true,
+                Options = new VariableDataAttribute.AttributeOptions
+                {
+                    Items = this._configService.Charges.Where(x => x.Enabled).ToDictionary(
+                        x => x.Id,
+                        x => $"{x.Code} - {x.Name} (${x.Fine}, {x.JailTimeMinutes} min)"),
+                },
+            },
+            new()
+            {
                 Name = "ArrestDate",
                 Label = "Date of arrest",
                 DataType = VariableDataType.Date,
                 Required = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "JailTimeMinutes",
+                Label = "Jail time (minutes)",
+                DataType = VariableDataType.Integer,
+                Required = false,
                 ShowInGrid = true,
             },
             new()
