@@ -4,10 +4,10 @@ on:
   push:
     branches: ["master", "development/v2-stabilization"]
   pull_request:
-    branches: ["master"]
+    branches: ["master", "development/v2-stabilization"]
 
 jobs:
-  dotnet:
+  build-test-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,21 +17,6 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Build solution
-        run: |
-          dotnet restore
-          dotnet build --configuration Release
-
-      - name: Run tests
-        run: |
-          cd ./src/FivePD.UnitTests
-          dotnet test --configuration Release
-
-  node:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -39,17 +24,39 @@ jobs:
           cache: "npm"
           cache-dependency-path: "./src/FivePD.Nui/package-lock.json"
 
-      - name: Install dependencies
+      - name: Restore and build .NET solution
         run: |
-          cd ./src/FivePD.Nui
-          npm ci --force
+          dotnet restore
+          dotnet build --configuration Release --no-restore
 
-      - name: Run tests
-        run: |
-          cd ./src/FivePD.Nui
-          npm test
+      - name: Run .NET tests
+        run: dotnet test ./src/FivePD.UnitTests/FivePD.UnitTests.csproj --configuration Release --no-build
+
+      - name: Install NUI dependencies
+        working-directory: ./src/FivePD.Nui
+        run: npm ci --force
+
+      - name: Run NUI tests
+        working-directory: ./src/FivePD.Nui
+        run: npm test -- --runInBand
 
       - name: Build production NUI
+        working-directory: ./src/FivePD.Nui
+        run: npm run build
+
+      - name: Assemble FiveM resource
         run: |
-          cd ./src/FivePD.Nui
-          npm run build
+          test -f ./src/FivePD.Statics/fxmanifest.lua
+          test -d ./src/FivePD.Nui/dist/browser
+          mkdir -p ./build-public/Libraries/FivePD.Nui
+          cp -a ./src/FivePD.Nui/dist/browser/. ./build-public/Libraries/FivePD.Nui/
+          test -f ./build-public/fxmanifest.lua
+          test -f ./build-public/Libraries/FivePD.Nui/index.html
+
+      - name: Upload FivePD release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FivePD-${{ github.sha }}
+          path: ./build-public/
+          if-no-files-found: error
+          retention-days: 14
