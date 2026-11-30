@@ -65,11 +65,18 @@ jobs:
           cp -a ./src/FivePD.Nui/dist/browser/. ./build-public/Libraries/FivePD.Nui/
           test -f ./build-public/fxmanifest.lua
           test -f ./build-public/Libraries/FivePD.Nui/index.html
+          grep -q "Localizations/\*\*/\*" ./build-public/fxmanifest.lua
+          test -d ./build-public/Localizations
+          mkdir -p ./release/fivepd
+          cp -a ./build-public/. ./release/fivepd/
+          cd release
+          zip -qr FivePD-v2.0.0.zip fivepd
+          test -s FivePD-v2.0.0.zip
 
-      - name: Upload FivePD release artifact
+      - name: Upload FivePD resource ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: FivePD-${{ github.sha }}
-          path: ./build-public/
+          name: FivePD-v2.0.0
+          path: ./release/FivePD-v2.0.0.zip
           if-no-files-found: error
           retention-days: 14
