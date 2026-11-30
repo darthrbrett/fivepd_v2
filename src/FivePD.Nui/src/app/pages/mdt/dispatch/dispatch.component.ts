@@ -78,7 +78,7 @@ export class DispatchComponent implements OnInit, OnDestroy {
     minZoom: this.minZoom,
     maxZoom: this.maxZoom,
     id: 'styleAtlas map',
-    keepBuffer: 100,
+    keepBuffer: 2,
     noWrap: true,
   });
 
