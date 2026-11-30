@@ -114,7 +114,6 @@ public class LocalizationService : ILocalizationService, IOnInit
             {
                 foreach (var file in Directory.GetFiles(path, "*.json"))
                 {
-                    var fileName = Path.GetFileName(file);
                     var locale = Path.GetFileNameWithoutExtension(file);
                     this.CacheLocalization(locale, File.ReadAllText(file));
                 }
@@ -141,7 +140,8 @@ public class LocalizationService : ILocalizationService, IOnInit
             return;
         }
 
-        this._logger.Information("Loaded {LocalizationCount} localization file(s): {Localizations}",
+        this._logger.Information(
+            "Loaded {LocalizationCount} localization file(s): {Localizations}",
             this._localizationCache.Count,
             string.Join(", ", this._localizationCache.Keys));
 
