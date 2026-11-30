@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using FivePD.Server.Attributes;
+using FivePD.Server.EntityWrappers;
 using FivePD.Server.Interfaces;
 using FivePD.Server.Models.CommandModels;
 using Cfx = CitizenFX.Core.Native;
@@ -37,7 +38,7 @@ public class CommandService : ICommandService
 
     private void OnHelpCommand(int source, List<object> args, string rawCommand)
     {
-        var player = new CitizenFX.Core.Player(source.ToString());
+        var player = FPlayer.FromNetId(source).GetUnderlyingPlayer();
         player.TriggerEvent("chat:addMessage", new
         {
             color = new[] { 0, 150, 255 },
