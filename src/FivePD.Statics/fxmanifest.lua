@@ -4,7 +4,7 @@ game 'gta5'
 author 'FivePD'
 version '2.0.0'
 
-ui_page 'http://localhost:4200'
+ui_page 'Libraries/FivePD.Nui/index.html'
 client_script 'Libraries/FivePD.Client/FivePD.Client.net.dll'
 server_script 'Libraries/FivePD.Server/FivePD.Server.net.dll'
 
