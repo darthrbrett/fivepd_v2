@@ -1,0 +1,72 @@
+# Starter criminal charge catalog. Customize names, codes, fines, and jail time for your server.
+# Set Enabled to false to hide an entry from the MDT charge selector.
+- Id: 1
+  Code: PC-001
+  Name: Disorderly Conduct
+  Category: Misdemeanor
+  Fine: 250
+  JailTimeMinutes: 5
+  Enabled: true
+- Id: 2
+  Code: PC-002
+  Name: Trespassing
+  Category: Misdemeanor
+  Fine: 350
+  JailTimeMinutes: 10
+  Enabled: true
+- Id: 3
+  Code: PC-003
+  Name: Resisting Arrest
+  Category: Misdemeanor
+  Fine: 500
+  JailTimeMinutes: 15
+  Enabled: true
+- Id: 4
+  Code: PC-004
+  Name: Possession of Controlled Substance
+  Category: Felony
+  Fine: 1500
+  JailTimeMinutes: 30
+  Enabled: true
+- Id: 5
+  Code: PC-005
+  Name: Assault
+  Category: Felony
+  Fine: 2000
+  JailTimeMinutes: 30
+  Enabled: true
+- Id: 6
+  Code: PC-006
+  Name: Aggravated Assault
+  Category: Felony
+  Fine: 3500
+  JailTimeMinutes: 45
+  Enabled: true
+- Id: 7
+  Code: PC-007
+  Name: Robbery
+  Category: Felony
+  Fine: 5000
+  JailTimeMinutes: 60
+  Enabled: true
+- Id: 8
+  Code: PC-008
+  Name: Grand Theft Auto
+  Category: Felony
+  Fine: 4500
+  JailTimeMinutes: 45
+  Enabled: true
+- Id: 9
+  Code: PC-009
+  Name: Evading Police
+  Category: Felony
+  Fine: 3000
+  JailTimeMinutes: 30
+  Enabled: true
+- Id: 10
+  Code: PC-010
+  Name: Homicide
+  Category: Felony
+  Fine: 10000
+  JailTimeMinutes: 120
+  Enabled: true
