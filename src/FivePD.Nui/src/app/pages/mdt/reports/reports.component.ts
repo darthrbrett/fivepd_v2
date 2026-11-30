@@ -170,7 +170,8 @@ export class ReportsComponent implements OnInit {
   getArrestReports(): void {
     this._variableDataService.getEntitiesPageable(CoreSetId.ArrestReport, this.arrestReportCollation).subscribe(wrapper => {
       this.arrestReports = wrapper.page;
-      this.arrestReportColumns = mapAttributesToGridColumns(wrapper.attributes, [
+      const reportAttributes = wrapper.attributes.filter(attribute => attribute.Name !== 'ChargeId');
+      this.arrestReportColumns = mapAttributesToGridColumns(reportAttributes, [
         {
           index: 0,
           item: new Column<MappedVariableDataEntity>({
@@ -203,7 +204,7 @@ export class ReportsComponent implements OnInit {
                 this._modal.open(ModalEntityViewComponent, {
                   title: 'LABEL.ARREST_REPORT.SINGULAR',
                   columns: 2,
-                }, new Map().set(ENTITY, entity).set(ATTRIBUTES, wrapper.attributes))
+                }, new Map().set(ENTITY, entity).set(ATTRIBUTES, reportAttributes))
                   .result
                   .pipe(this._modal.close())
                   .subscribe();
