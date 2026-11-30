@@ -4,6 +4,7 @@ using FivePD.Server.Database.Migrations;
 
 namespace FivePD.Server.Database.Migrations;
 
+
 /// <summary>
 /// Seeds the standard FivePD departments on installations that do not have any departments.
 /// Existing server departments are never overwritten or duplicated.
@@ -54,5 +55,6 @@ public class SeedDefaultDepartments20261130 : IMigration
     /// </summary>
     public void Down(IDbConnection connection)
     {
+        // Keep seeded departments: they may now contain server-owned edits or membership.
     }
 }
