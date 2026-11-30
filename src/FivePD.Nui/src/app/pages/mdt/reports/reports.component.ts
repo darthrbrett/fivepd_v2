@@ -145,7 +145,9 @@ export class ReportsComponent implements OnInit {
   private withArrestTotals(values: Record<string, any>): Record<string, any> {
     const attributes = this._variableDataService.getSetAttributes(CoreSetId.ArrestReport);
     const options = attributes.find(attribute => attribute.Name === 'ChargeIds')?.Options?.Items ?? {};
-    const selectedIds = Array.isArray(values['ChargeIds']) ? values['ChargeIds'] as number[] : [];
+    const selectedIds = Array.isArray(values['ChargeIds']) && values['ChargeIds'].length
+      ? values['ChargeIds'] as number[]
+      : (values['ChargeId'] ? [Number(values['ChargeId'])] : []);
 
     const totals = selectedIds.reduce((result, id) => {
       const label = options[id];
