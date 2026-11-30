@@ -2,7 +2,7 @@ name: main
 
 on:
   push:
-    branches: ["master"]
+    branches: ["master", "development/v2-stabilization"]
   pull_request:
     branches: ["master"]
 
@@ -19,13 +19,13 @@ jobs:
 
       - name: Build solution
         run: |
-          sudo dotnet restore
-          sudo dotnet build
+          dotnet restore
+          dotnet build --configuration Release
 
       - name: Run tests
         run: |
           cd ./src/FivePD.UnitTests
-          sudo dotnet test
+          dotnet test --configuration Release
 
   node:
     runs-on: ubuntu-latest
@@ -48,3 +48,8 @@ jobs:
         run: |
           cd ./src/FivePD.Nui
           npm test
+
+      - name: Build production NUI
+        run: |
+          cd ./src/FivePD.Nui
+          npm run build
