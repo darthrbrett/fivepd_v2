@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { PedHistoryService } from "@services/ped-history/ped-history.service";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { PedLicense, PedLicenseStatus } from "@models";
+import { PedLicense, PedLicenseStatus, VariableDataAttribute } from "@models";
 import { BehaviorSubject, combineLatest, filter, map, of, switchMap, tap } from "rxjs";
 import { CoreSetId, FGender, PedLicenseType, SetId } from "@enums";
 import { Store } from "@ngrx/store";
@@ -132,6 +132,58 @@ export class CitizenDatabaseIdComponent {
     }
   }
 
+  private getFormAttributes(setId: SetId, attributes: VariableDataAttribute[]): VariableDataAttribute[] {
+    const legacyAttribute = setId === CoreSetId.PedTicket ? 'CitationId' : 'ChargeId';
+    const readonlyAttributes = setId === CoreSetId.PedTicket
+      ? ['Offense', 'Fine']
+      : ['TotalFine', 'JailTimeMinutes'];
+
+    return attributes
+      .filter(attribute => attribute.Name !== legacyAttribute)
+      .map(attribute => readonlyAttributes.includes(attribute.Name)
+        ? {...attribute, Readonly: true}
+        : attribute);
+  }
+
+  private withCatalogValues(setId: SetId, values: Record<string, any>): Record<string, any> {
+    const attributes = this._variableDataService.getSetAttributes(setId) ?? [];
+    const catalogName = setId === CoreSetId.PedTicket ? 'CitationIds' : 'ChargeIds';
+    const options = attributes.find(attribute => attribute.Name === catalogName)?.Options?.Items ?? {};
+    const selectedIds = Array.isArray(values[catalogName]) ? values[catalogName] as number[] : [];
+    const selectedLabels = selectedIds
+      .map(id => options[id])
+      .filter((label): label is string => typeof label === 'string');
+
+    if (setId === CoreSetId.PedTicket) {
+      const fine = selectedLabels.reduce((total, label) => {
+        const match = label.match(/\(\$(\d+)\)/);
+        return total + (match ? Number(match[1]) : 0);
+      }, 0);
+
+      return {
+        ...values,
+        Offense: selectedLabels.map(label => label.replace(/\s*\(\$\d+\)$/, '')).join('; '),
+        Fine: fine,
+      };
+    }
+
+    const totals = selectedLabels.reduce((result, label) => {
+      const match = label.match(/\(\$(\d+),\s*(\d+)\s*min\)/);
+      if (match) {
+        result.fine += Number(match[1]);
+        result.jailTime += Number(match[2]);
+      }
+
+      return result;
+    }, {fine: 0, jailTime: 0});
+
+    return {
+      ...values,
+      TotalFine: totals.fine,
+      JailTimeMinutes: totals.jailTime,
+    };
+  }
+
   tryCreateVariableDataEntity(setId: SetId): void {
     of(this._variableDataService.getSetAttributes(setId))
       .pipe(
@@ -153,7 +205,7 @@ export class CitizenDatabaseIdComponent {
                 ? {[CoreAttributes.PedHistoryIds]: [this.id$.value]}
                 : {[CoreAttributes.PedHistoryId]: this.id$.value};
               return mapCoreAttributesToFields({
-                attributes,
+                attributes: this.getFormAttributes(setId, attributes),
                 coreAttributeDropdownItems,
                 entity: entity as any
               });
@@ -164,7 +216,7 @@ export class CitizenDatabaseIdComponent {
         }),
         filter(res => res.success),
         switchMap(res => {
-          return this._variableDataService.addEntity(setId, res.value);
+          return this._variableDataService.addEntity(setId, this.withCatalogValues(setId, res.value));
         }),
         this._modalService.handleResponse()
       )
