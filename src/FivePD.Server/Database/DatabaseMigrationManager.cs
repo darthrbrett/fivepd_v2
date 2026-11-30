@@ -106,6 +106,7 @@ public class DatabaseMigrationManager
         if (!revertFailedMigration && !this.IsMigrationApplied(connection, migrationId))
         {
             this._logger.Warning("Cannot revert migration {migrationId}, it has not been applied", migrationId);
+            return;
         }
 
         try
