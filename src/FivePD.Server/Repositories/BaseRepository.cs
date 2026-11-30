@@ -24,6 +24,7 @@ public abstract class BaseRepository<TEntity, TEntityUpdate, TId>
     protected readonly string TableName;
     protected readonly string IdColumn = "Id";
 #pragma warning restore
+
     /// <summary>
     /// Initializes a new instance of the <see cref="BaseRepository{TEntity, TEntityUpdate, TId}"/> class.
     /// </summary>
