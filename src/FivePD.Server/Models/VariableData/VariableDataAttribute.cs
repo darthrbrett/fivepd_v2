@@ -96,7 +96,7 @@ public class VariableDataAttribute
     {
         /// <summary>
         /// Gets or sets the items which will be displayed in dropdown fields.
-        /// Only works if the <see cref="VariableDataAttribute.DataType"/> is set to <see cref="VariableDataType.Integer"/>.
+        /// Works with <see cref="VariableDataType.Integer"/> and <see cref="VariableDataType.IntegerList"/> attributes.
         /// </summary>
         public Dictionary<int, string> Items { get; set; }
     }
