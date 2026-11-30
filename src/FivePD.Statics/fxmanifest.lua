@@ -11,6 +11,6 @@ server_script 'Libraries/FivePD.Server/FivePD.Server.net.dll'
 files {
     'Libraries/FivePD.Client/**/*',
     'Libraries/FivePD.Nui/**/*',
-    'Localization/**/*',
-	'Config/**/*'
+    'Localizations/**/*',
+    'Config/**/*'
 }
