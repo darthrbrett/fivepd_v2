@@ -1,10 +1,10 @@
 # FivePD v2.0
 
-> **[⬇ Download FivePD v2.0.0 — FiveM Resource](https://github.com/darthrbrett/fivepd_v2/releases/latest)**
+> **[⬇ Download FivePD v2.0.2 — FiveM Resource](https://github.com/darthrbrett/fivepd_v2/releases/latest)**
 >
-> Open the latest release and download **FivePD-v2.0.0.zip**. Extract the `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to your `server.cfg`.
+> Open the latest release and download **FivePD-v2.0.2.zip**. Extract the `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to your `server.cfg`.
 >
-> This is a community build from the `development/v2-stabilization` branch. It is published as a prerelease while compatibility and runtime behavior are validated. Please test on a backup/test server first.
+> This is a community build from the `development/v2-stabilization` branch. It is published as a prerelease while compatibility and runtime behavior are validated. Older builds remain available under [GitHub Releases](https://github.com/darthrbrett/fivepd_v2/releases). Please test on a backup/test server first.
 
 > Development has officially ceased.
 > This repository is maintained as an archive. The code is provided "as-is" for the community to fork and maintain independently. No further updates, support, or bug fixes will be provided.
