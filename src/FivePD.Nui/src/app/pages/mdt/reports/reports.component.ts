@@ -177,6 +177,17 @@ export class ReportsComponent implements OnInit {
           }),
         },
       ]);
+
+      const chargeOptions = this._variableDataService.getSetAttributes(CoreSetId.ArrestReport)
+        .find(attribute => attribute.Name === 'ChargeIds')?.Options?.Items ?? {};
+      this.arrestReportColumns = this.arrestReportColumns.map(column => column.accessorKey === 'ChargeIds'
+        ? new Column<MappedVariableDataEntity>({
+          header: column.header,
+          valueResolver: item => (Array.isArray((item as any).ChargeIds) ? (item as any).ChargeIds as number[] : [])
+            .map(id => chargeOptions[id] ?? `Unknown (${id})`)
+            .join('; '),
+        })
+        : column);
       this.arrestReportColumns.push(
         {
           header: 'Actions',
