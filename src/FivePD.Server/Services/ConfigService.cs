@@ -9,6 +9,7 @@ using FivePD.Server.Attributes;
 using FivePD.Server.Database;
 using FivePD.Server.Interfaces;
 using FivePD.Server.Interfaces.Lifecycle;
+using FivePD.Server.Models;
 using Newtonsoft.Json;
 using Serilog;
 
@@ -43,6 +44,12 @@ public class ConfigService : IConfigService, IOnInit
 
     /// <inheritdoc />
     public GeneralConfig GeneralConfig => this.InternalLoadFile<GeneralConfig>("/Config/general");
+
+    /// <inheritdoc />
+    public List<OffenseConfig> Charges => this.InternalLoadFile<List<OffenseConfig>>("/Config/charges");
+
+    /// <inheritdoc />
+    public List<OffenseConfig> Citations => this.InternalLoadFile<List<OffenseConfig>>("/Config/citations");
 
     /// <inheritdoc />
     public List<string> FemaleFirstnames => this._fileHandlerService.LoadStringList("/Config/female-first-names.txt");
