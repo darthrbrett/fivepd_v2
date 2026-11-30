@@ -138,10 +138,10 @@ jobs:
           retention-days: 14
 
       - name: Publish GitHub Release
-        if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development/v2-stabilization' && contains(github.event.head_commit.message, '[publish-release]')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: v${{ steps.version.outputs.version }}-community
           name: FivePD v${{ steps.version.outputs.version }} — Optimized MDT Resource Package
           target_commitish: development/v2-stabilization
           prerelease: true
