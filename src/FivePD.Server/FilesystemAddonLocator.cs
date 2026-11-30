@@ -141,6 +141,15 @@ internal class FilesystemAddonLocator
     private static IEnumerable<string> FindAddonsInDirectory(DirectoryInfo directory)
     {
         var addons = new List<string>();
+
+        // Addons are optional. A clean resource installation may not contain this directory yet.
+        // DirectoryInfo.GetDirectories() throws when the directory is missing, which would abort
+        // the entire FivePD bootstrap process before the core system can initialize.
+        if (!directory.Exists)
+        {
+            return addons;
+        }
+
         foreach (var subdirectory in directory.GetDirectories())
         {
             var metadataLocation = Path.Combine(subdirectory.ToString(), MetadataFileName);
