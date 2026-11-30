@@ -20,6 +20,7 @@ public class CommandService : ICommandService
     public CommandService()
     {
         Cfx.API.RegisterCommand("fivepd", new Action<int, List<object>, string>(this.OnCommand), false);
+        Cfx.API.RegisterCommand("fpdhelp", new Action<int, List<object>, string>(this.OnHelpCommand), false);
     }
 
     /// <inheritdoc />
@@ -32,6 +33,43 @@ public class CommandService : ICommandService
         }
 
         return command;
+    }
+
+    private void OnHelpCommand(int source, List<object> args, string rawCommand)
+    {
+        var player = new CitizenFX.Core.Player(source.ToString());
+        player.TriggerEvent("chat:addMessage", new
+        {
+            color = new[] { 0, 150, 255 },
+            args = new[] { "FivePD", "Available FivePD commands:" },
+        });
+        player.TriggerEvent("chat:addMessage", new
+        {
+            color = new[] { 255, 255, 255 },
+            args = new[] { "FivePD", "/fpdhelp - Show this command list." },
+        });
+
+        foreach (var command in this._commands.OrderBy(command => command.Name))
+        {
+            if (command.Subcommands.Count == 0)
+            {
+                player.TriggerEvent("chat:addMessage", new
+                {
+                    color = new[] { 255, 255, 255 },
+                    args = new[] { "FivePD", $"/fivepd {command.Name}" },
+                });
+                continue;
+            }
+
+            foreach (var subcommand in command.Subcommands.OrderBy(subcommand => subcommand.Name))
+            {
+                player.TriggerEvent("chat:addMessage", new
+                {
+                    color = new[] { 255, 255, 255 },
+                    args = new[] { "FivePD", $"/fivepd {command.Name} {subcommand.Name}" },
+                });
+            }
+        }
     }
 
     private void OnCommand(int source, List<object> args, string rawCommand)
