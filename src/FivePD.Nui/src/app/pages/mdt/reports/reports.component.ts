@@ -7,7 +7,8 @@ import {
   MappedVariableDataEntity,
   Page,
   SimplePedHistory,
-  User
+  User,
+  VariableDataAttribute
 } from '@models';
 import { filter, map, switchMap } from 'rxjs';
 import { ATTRIBUTES, ENTITY } from '../../../components/modal/modal-entity-view/entity-token';
@@ -58,15 +59,13 @@ export class ReportsComponent implements OnInit {
           submit: {variant: 'primary', label: 'ACTION.CREATE.TITLE'},
         },
         fields: (_, _2, coreAttributeDropdownItems) => mapCoreAttributesToFields({
-          attributes: this._variableDataService.getSetAttributes(CoreSetId.ArrestReport),
+          attributes: this.getArrestReportAttributes(),
           coreAttributeDropdownItems
         }),
       }).result
         .pipe(
           filter(res => res.success),
-          switchMap(res => this._variableDataService.addEntity(CoreSetId.ArrestReport, {
-            ...res.value!,
-          })),
+          switchMap(res => this._variableDataService.addEntity(CoreSetId.ArrestReport, this.withArrestTotals(res.value!))),
           this._modal.handleResponse()
         ).subscribe(() => this.getArrestReports())
     }
@@ -135,6 +134,37 @@ export class ReportsComponent implements OnInit {
     this.getIncidentReports();
   }
 
+  private getArrestReportAttributes(): VariableDataAttribute[] {
+    return this._variableDataService.getSetAttributes(CoreSetId.ArrestReport)
+      .filter(attribute => attribute.Name !== 'ChargeId')
+      .map(attribute => ['TotalFine', 'JailTimeMinutes'].includes(attribute.Name)
+        ? {...attribute, Readonly: true}
+        : attribute);
+  }
+
+  private withArrestTotals(values: Record<string, any>): Record<string, any> {
+    const attributes = this._variableDataService.getSetAttributes(CoreSetId.ArrestReport);
+    const options = attributes.find(attribute => attribute.Name === 'ChargeIds')?.Options?.Items ?? {};
+    const selectedIds = Array.isArray(values['ChargeIds']) ? values['ChargeIds'] as number[] : [];
+
+    const totals = selectedIds.reduce((result, id) => {
+      const label = options[id];
+      const match = typeof label === 'string' ? label.match(/\(\$(\d+),\s*(\d+)\s*min\)/) : null;
+      if (match) {
+        result.fine += Number(match[1]);
+        result.jailTime += Number(match[2]);
+      }
+
+      return result;
+    }, {fine: 0, jailTime: 0});
+
+    return {
+      ...values,
+      TotalFine: totals.fine,
+      JailTimeMinutes: totals.jailTime,
+    };
+  }
+
   getArrestReports(): void {
     this._variableDataService.getEntitiesPageable(CoreSetId.ArrestReport, this.arrestReportCollation).subscribe(wrapper => {
       this.arrestReports = wrapper.page;
@@ -178,7 +208,7 @@ export class ReportsComponent implements OnInit {
                     },
                     columns: 2,
                     fields: (updatedEntity, _, coreAttributeDropdownItems) => mapCoreAttributesToFields({
-                      attributes: this._variableDataService.getSetAttributes(entity.SetId),
+                      attributes: this.getArrestReportAttributes(),
                       entity: updatedEntity,
                       coreAttributeDropdownItems
                     }),
@@ -187,7 +217,7 @@ export class ReportsComponent implements OnInit {
                 ).result
                   .pipe(
                     filter(res => res.success),
-                    switchMap(res => this._variableDataService.editEntity(CoreSetId.ArrestReport, entity.Id, {...entity, ...res.value!})),
+                    switchMap(res => this._variableDataService.editEntity(CoreSetId.ArrestReport, entity.Id, {...entity, ...this.withArrestTotals({...entity, ...res.value!})})),
                     this._modal.handleResponse(),
                   )
                   .subscribe(() => this.getArrestReports());
