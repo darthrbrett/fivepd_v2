@@ -51,6 +51,7 @@ jobs:
           dotnet restore ./src/FivePD.Localization/FivePD.Localization.csproj
           dotnet restore ./src/FivePD.UnitTests/FivePD.UnitTests.csproj
           dotnet restore ./src/FivePD.StartupProject/FivePD.StartupProject.csproj
+          dotnet restore ./callouts/BasePursuit/BasePursuit.csproj
 
       - name: Build .NET projects
         run: |
@@ -59,6 +60,7 @@ jobs:
           dotnet build ./src/FivePD.IA.AmbientEvents/FivePD.IA.AmbientEvents.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
           dotnet build ./src/FivePD.Localization/FivePD.Localization.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
           dotnet build ./src/FivePD.StartupProject/FivePD.StartupProject.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/ -p:Platform=x64
+          dotnet build ./callouts/BasePursuit/BasePursuit.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
 
       - name: Run .NET tests
         run: dotnet test ./src/FivePD.UnitTests/FivePD.UnitTests.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
