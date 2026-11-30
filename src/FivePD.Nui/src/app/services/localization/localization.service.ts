@@ -75,7 +75,7 @@ export class LocalizationService {
     // Reject the old flattened key/value format. The NUI translate pipe
     // resolves nested paths (LABEL.DASHBOARD.TITLE), so accepting a flat
     // object silently displays the raw keys everywhere.
-    const dashboardTitle = getKeyFromObjectPath(parsed, 'LABEL.DASHBOARD.TITLE');
+    const dashboardTitle = getKeyFromObjectPath(parsed as Record<string, unknown>, 'LABEL.DASHBOARD.TITLE');
     if (typeof dashboardTitle !== 'string' || !dashboardTitle.trim()) {
       console.warn('[FivePD] Ignoring localization payload with an unsupported structure; using bundled English.');
       return;
