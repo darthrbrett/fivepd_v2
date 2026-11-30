@@ -30,6 +30,7 @@ internal abstract class Registration
 }
 
 #pragma warning disable SA1402
+
 /// <summary>
 /// Represents a registration for a <see cref="ServiceProvider"/> of type <typeparamref name="T"/>.
 /// </summary>
