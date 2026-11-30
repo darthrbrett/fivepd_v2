@@ -5,7 +5,9 @@ using CitizenFX.Core;
 using FivePD.Common;
 using FivePD.Common.Enums;
 using FivePD.Common.Models;
+using FivePD.Common.Enums;
 using FivePD.Server.Attributes;
+using FivePD.Server.EntityWrappers;
 using FivePD.Server.Interfaces;
 using FivePD.Server.Interfaces.Lifecycle;
 using FivePD.Server.Models;
@@ -24,6 +26,7 @@ public class LocationService : ILocationService, IOnInit
     private readonly LocationRepository _locationRepository;
     private readonly IMarkerService _markerService;
     private readonly INetworkEventService _networkEventService;
+    private readonly ICommandService _commandService;
 
     private readonly List<Guid> _markers = new();
     private List<Location> _cachedLocations = new();
@@ -41,19 +44,27 @@ public class LocationService : ILocationService, IOnInit
         PlayerList playerList,
         LocationRepository locationRepository,
         IMarkerService markerService,
-        INetworkEventService networkEventService)
+        INetworkEventService networkEventService,
+        ICommandService commandService)
     {
         this._eventHandlerDictionary = eventHandlerDictionary;
         this._playerList = playerList;
         this._locationRepository = locationRepository;
         this._markerService = markerService;
         this._networkEventService = networkEventService;
+        this._commandService = commandService;
     }
 
     /// <inheritdoc />
     void IOnInit.OnInit()
     {
         this._eventHandlerDictionary[Events.Player.OnConnected] += new Action<Player>(this.OnPlayerConnected);
+
+        var departmentLocationCommand = this._commandService.RegisterCommand("deptlocation", (_, _) => { });
+        departmentLocationCommand.AddSubcommand("station", (source, args) => this.SetDepartmentLocation(source, LocationType.DepartmentStation));
+        departmentLocationCommand.AddSubcommand("spawn", (source, args) => this.SetDepartmentLocation(source, LocationType.DepartmentSpawn));
+        departmentLocationCommand.AddSubcommand("garage", (source, args) => this.SetDepartmentLocation(source, LocationType.DepartmentGarage));
+        departmentLocationCommand.AddSubcommand("armory", (source, args) => this.SetDepartmentLocation(source, LocationType.DepartmentArmory));
 
         this._cachedLocations = this._locationRepository.GetAll().ToList();
 
@@ -67,6 +78,55 @@ public class LocationService : ILocationService, IOnInit
     public List<Location> GetAll(LocationType type)
     {
         return this._cachedLocations.Where(x => x.Type == type).ToList();
+    }
+
+    private void SetDepartmentLocation(int source, LocationType type)
+    {
+        if (source <= 0)
+        {
+            return;
+        }
+
+        var fPlayer = FPlayer.FromNetId(source);
+        var player = fPlayer.GetUnderlyingPlayer();
+        var user = fPlayer.User;
+        if (user is null || !user.HasRole(UserRole.Admin))
+        {
+            player.TriggerEvent("chat:addMessage", new
+            {
+                args = new[] { "FivePD", "Only FivePD administrators can set department locations." },
+            });
+            return;
+        }
+
+        var department = fPlayer.Department();
+        if (department is null)
+        {
+            player.TriggerEvent("chat:addMessage", new
+            {
+                args = new[] { "FivePD", "Join a department before setting its locations." },
+            });
+            return;
+        }
+
+        var locationName = $"{department.Name} - {type}";
+        foreach (var existing in this._locationRepository.GetAll().Where(x => x.Type == type && x.Name == locationName))
+        {
+            this._locationRepository.Delete(existing.Id);
+        }
+
+        this._locationRepository.Add(new Location
+        {
+            Name = locationName,
+            Type = type,
+            Position = player.Character.Position,
+        });
+
+        this.UpdateMarkersForAllPlayers();
+        player.TriggerEvent("chat:addMessage", new
+        {
+            args = new[] { "FivePD", $"{type} location saved for {department.Name}." },
+        });
     }
 
     private void OnPlayerConnected([FromSource] Player player)
