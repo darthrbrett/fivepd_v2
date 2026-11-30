@@ -216,6 +216,18 @@ export function mapCoreAttributesToFields(options: MapAttributesToFieldsOptions)
       } else {
         inputField = new NumberField(inputOptions);
       }
+    } else if (attr.DataType === AttributeDataType.IntegerList) {
+      inputField = new MultiSelectField({
+        ...inputOptions,
+        defaultItemLabel: attr.Label ?? '?',
+        size: 'normal',
+        variant: 'secondary',
+        items: () => Object.entries(attr.Options?.Items ?? {}).map(([key, value]) => ({
+          key: parseInt(key, 10),
+          label: value,
+        })),
+        value: options.entity ? (inputOptions.value as number[]) : [],
+      });
     } else if (attr.DataType === AttributeDataType.Bool) {
       inputField = new CheckboxField(inputOptions);
     } else if (attr.DataType === AttributeDataType.Date) {
