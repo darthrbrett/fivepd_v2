@@ -1,0 +1,10 @@
+{
+  "Author": "FivePD Community",
+  "FriendlyName": "Base Pursuit Callout",
+  "Version": 1,
+  "FriendlyVersion": "1.0.0",
+  "Assemblies": [
+    "BasePursuit.dll"
+  ],
+  "Files": []
+}
