@@ -91,6 +91,26 @@ jobs:
           test -f ./src/FivePD.Nui/dist/browser/index.html
           mkdir -p ./build-public/Libraries/FivePD.Nui
           cp -a ./src/FivePD.Nui/dist/browser/. ./build-public/Libraries/FivePD.Nui/
+
+          # The active MDT dispatch map uses only Atlas tiles at zoom levels 2-5.
+          # Keep all source assets in Git; trim unused styles/zoom levels only in the release package.
+          if grep -R -n -E "styles/(roadmap|satellite)" ./src/FivePD.Nui/src/app; then
+            echo "A live NUI code path references a map style scheduled for removal."
+            exit 1
+          fi
+          test -f ./build-public/Libraries/FivePD.Nui/assets/map/styles/atlas/2/tile_0_0.jpg
+          test -f ./build-public/Libraries/FivePD.Nui/assets/map/styles/atlas/5/tile_0_0.jpg
+          BEFORE_TILES="$(find ./build-public/Libraries/FivePD.Nui/assets/map/styles -type f -name '*.jpg' | wc -l)"
+          rm -rf ./build-public/Libraries/FivePD.Nui/assets/map/styles/roadmap
+          rm -rf ./build-public/Libraries/FivePD.Nui/assets/map/styles/satellite
+          rm -rf ./build-public/Libraries/FivePD.Nui/assets/map/styles/atlas/0
+          rm -rf ./build-public/Libraries/FivePD.Nui/assets/map/styles/atlas/1
+          AFTER_TILES="$(find ./build-public/Libraries/FivePD.Nui/assets/map/styles -type f -name '*.jpg' | wc -l)"
+          test "$BEFORE_TILES" -eq 4095
+          test "$AFTER_TILES" -eq 1360
+          grep -q "keepBuffer: 2" ./src/FivePD.Nui/src/app/pages/mdt/dispatch/dispatch.component.ts
+          grep -q "keepBuffer: 2" ./src/FivePD.Nui/src/app/services/map/map-handler.ts
+          echo "Map tile files reduced from $BEFORE_TILES to $AFTER_TILES."
           rm -f ./build-public/Localizations/en-US-TEST.json
           find ./build-public -type f \( -name '*.pdb' -o -name '*.map' \) -delete
           test -f ./build-public/Libraries/FivePD.Nui/index.html
@@ -122,7 +142,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: FivePD v${{ steps.version.outputs.version }} — Lean Resource Package
+          name: FivePD v${{ steps.version.outputs.version }} — Optimized MDT Resource Package
           target_commitish: development/v2-stabilization
           prerelease: true
           generate_release_notes: true
@@ -131,7 +151,9 @@ jobs:
 
             **Packaging**
             - Includes the built FivePD client/server runtime assemblies and dependencies.
-            - Includes the production MDT/NUI build, configuration, localizations, and required map assets.
+            - Includes the production MDT/NUI build, configuration, localizations, and Atlas map tiles for zoom levels 2–5.
+            - The release package omits unused Roadmap/Satellite tile sets and Atlas zoom levels 0–1; the original source assets remain in the repository.
+            - Reduces the packaged map tile count from 4,095 to 1,360 and uses a smaller Leaflet tile buffer for less map memory overhead.
             - Excludes test-only localization files, debug symbols, browser source maps, and repository development files.
 
             **Install:** Download `FivePD-v${{ steps.version.outputs.version }}.zip`, extract the `fivepd` folder into your server's `resources` directory, then add `ensure fivepd` to your `server.cfg`.
