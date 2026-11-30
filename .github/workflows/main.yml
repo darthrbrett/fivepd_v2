@@ -36,14 +36,14 @@ jobs:
 
       - name: Build .NET projects
         run: |
-          dotnet build ./src/FivePD.Server/FivePD.Server.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001
-          dotnet build ./src/FivePD.Client/FivePD.Client.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001
-          dotnet build ./src/FivePD.IA.AmbientEvents/FivePD.IA.AmbientEvents.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001
-          dotnet build ./src/FivePD.Localization/FivePD.Localization.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001
-          dotnet build ./src/FivePD.StartupProject/FivePD.StartupProject.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001
+          dotnet build ./src/FivePD.Server/FivePD.Server.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
+          dotnet build ./src/FivePD.Client/FivePD.Client.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
+          dotnet build ./src/FivePD.IA.AmbientEvents/FivePD.IA.AmbientEvents.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
+          dotnet build ./src/FivePD.Localization/FivePD.Localization.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
+          dotnet build ./src/FivePD.StartupProject/FivePD.StartupProject.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
 
       - name: Run .NET tests
-        run: dotnet test ./src/FivePD.UnitTests/FivePD.UnitTests.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001
+        run: dotnet test ./src/FivePD.UnitTests/FivePD.UnitTests.csproj --configuration Release --no-restore -p:GenerateDocumentationFile=false -p:NoWarn=SA0001 -p:SolutionDir=$GITHUB_WORKSPACE/
 
       - name: Install NUI dependencies
         working-directory: ./src/FivePD.Nui
