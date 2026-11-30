@@ -1,0 +1,72 @@
+# Starter traffic citation catalog. Customize amounts and descriptions for your server.
+# Set Enabled to false to hide an entry from the MDT citation selector.
+- Id: 101
+  Code: VC-001
+  Name: Speeding
+  Category: Moving Violation
+  Fine: 250
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 102
+  Code: VC-002
+  Name: Reckless Driving
+  Category: Moving Violation
+  Fine: 750
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 103
+  Code: VC-003
+  Name: Failure to Stop at Red Light
+  Category: Moving Violation
+  Fine: 200
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 104
+  Code: VC-004
+  Name: Failure to Stop at Stop Sign
+  Category: Moving Violation
+  Fine: 150
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 105
+  Code: VC-005
+  Name: Unsafe Lane Change
+  Category: Moving Violation
+  Fine: 175
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 106
+  Code: VC-006
+  Name: Driving Without a License
+  Category: License Violation
+  Fine: 500
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 107
+  Code: VC-007
+  Name: Expired Registration
+  Category: Equipment / Documentation
+  Fine: 150
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 108
+  Code: VC-008
+  Name: No Proof of Insurance
+  Category: Equipment / Documentation
+  Fine: 200
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 109
+  Code: VC-009
+  Name: Illegal Parking
+  Category: Parking Violation
+  Fine: 100
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 110
+  Code: VC-010
+  Name: Vehicle Equipment Violation
+  Category: Equipment / Documentation
+  Fine: 125
+  JailTimeMinutes: 0
+  Enabled: true
