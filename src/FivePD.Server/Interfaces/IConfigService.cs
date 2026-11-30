@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using FivePD.Common.ConfigModels;
 using FivePD.Server.Database;
+using FivePD.Server.Models;
 
 namespace FivePD.Server.Interfaces;
 
@@ -37,6 +38,16 @@ public interface IConfigService
     /// Gets the "general-settings.json" file's content.
     /// </summary>
     public GeneralConfig GeneralConfig { get; }
+
+    /// <summary>
+    /// Gets the configurable criminal charge catalog.
+    /// </summary>
+    public List<OffenseConfig> Charges { get; }
+
+    /// <summary>
+    /// Gets the configurable traffic citation catalog.
+    /// </summary>
+    public List<OffenseConfig> Citations { get; }
 
     /// <summary>
     /// Gets the database type used for the configuration.
