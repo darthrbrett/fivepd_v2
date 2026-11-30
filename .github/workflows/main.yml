@@ -9,6 +9,7 @@ on:
     branches: ["master", "development/v2-stabilization"]
 
 permissions:
+  actions: read
   contents: write
 
 jobs:
@@ -88,23 +89,19 @@ jobs:
           test -d ./build-public/Config
           test -d ./build-public/Localizations
           test -f ./src/FivePD.Nui/dist/browser/index.html
-
           mkdir -p ./build-public/Libraries/FivePD.Nui
           cp -a ./src/FivePD.Nui/dist/browser/. ./build-public/Libraries/FivePD.Nui/
           rm -f ./build-public/Localizations/en-US-TEST.json
           find ./build-public -type f \( -name '*.pdb' -o -name '*.map' \) -delete
-
           test -f ./build-public/Libraries/FivePD.Nui/index.html
           grep -q "Libraries/FivePD.Server/\*\*/\*" ./build-public/fxmanifest.lua
           grep -q "Libraries/FivePD.Nui/\*\*/\*" ./build-public/fxmanifest.lua
-
           mkdir -p ./release/fivepd
           cp -a ./build-public/. ./release/fivepd/
           test -f ./release/fivepd/fxmanifest.lua
           test -f ./release/fivepd/Libraries/FivePD.Client/FivePD.Client.net.dll
           test -f ./release/fivepd/Libraries/FivePD.Server/FivePD.Server.net.dll
           test -f ./release/fivepd/Libraries/FivePD.Nui/index.html
-
           echo "Packaged files: $(find ./release/fivepd -type f | wc -l)"
           du -sh ./release/fivepd
           cd release
@@ -141,3 +138,31 @@ jobs:
 
             This is a community build from the stabilization branch. Validate it on a test server and configure the database before production use.
           files: ./release/FivePD-v${{ steps.version.outputs.version }}.zip
+
+  restore-v2-archive:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development/v2-stabilization' && contains(github.event.head_commit.message, '[restore-v2.0.0]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original v2.0.0 build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: FivePD-v2.0.0
+          path: ./restore
+          repository: ${{ github.repository }}
+          run-id: 46371449426
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify archived package
+        run: |
+          test -s ./restore/FivePD-v2.0.0.zip
+          unzip -tq ./restore/FivePD-v2.0.0.zip
+
+      - name: Restore original v2.0.0 release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0-community
+          name: FivePD v2.0.0 — Community Build
+          target_commitish: 2b8ad7dbf2bb2885b364be234ea23213da576d89
+          prerelease: true
+          overwrite_files: true
+          files: ./restore/FivePD-v2.0.0.zip
