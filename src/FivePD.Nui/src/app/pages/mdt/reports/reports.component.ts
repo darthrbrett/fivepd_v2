@@ -283,13 +283,13 @@ h1{font-size:19px;text-transform:uppercase;letter-spacing:.7px;margin:18px 0 4px
                   .result
                   .pipe(this._modal.close())
                   .subscribe();
-
+              },
+            },
             {
               type: 'button',
               label: 'Print / PDF',
               show: () => true,
               onClick: entity => this.printReport(entity, 'Arrest Report', 'AR'),
-            },              }
             },
             {
               type: 'button',
@@ -383,13 +383,13 @@ h1{font-size:19px;text-transform:uppercase;letter-spacing:.7px;margin:18px 0 4px
                   .result
                   .pipe(this._modal.close())
                   .subscribe();
-
+              },
+            },
             {
               type: 'button',
               label: 'Print / PDF',
               show: () => true,
               onClick: entity => this.printReport(entity, 'Incident Report', 'IR'),
-            },              }
             },
             {
               type: 'button',
@@ -487,13 +487,13 @@ h1{font-size:19px;text-transform:uppercase;letter-spacing:.7px;margin:18px 0 4px
                 .result
                 .pipe(this._modal.close())
                 .subscribe();
-
-            {
-              type: 'button',
-              label: 'Print / PDF',
-              show: () => true,
-              onClick: entity => this.printReport(entity, 'Traffic Citation', 'TC'),
-            },            }
+            },
+          },
+          {
+            type: 'button',
+            label: 'Print / PDF',
+            show: () => true,
+            onClick: entity => this.printReport(entity, 'Traffic Citation', 'TC'),
           },
         ],
       });
