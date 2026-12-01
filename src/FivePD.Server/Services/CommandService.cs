@@ -57,6 +57,16 @@ public class CommandService : ICommandService
             color = new[] { 255, 255, 255 },
             args = new[] { "FivePD", "/fpdhelp - Show this command list." },
         });
+        player.TriggerEvent("chat:addMessage", new
+        {
+            color = new[] { 255, 255, 255 },
+            args = new[] { "FivePD", "/fpdonduty - Go on duty (10-8); requires a department." },
+        });
+        player.TriggerEvent("chat:addMessage", new
+        {
+            color = new[] { 255, 255, 255 },
+            args = new[] { "FivePD", "/fpdoffduty - Go off duty (10-7)." },
+        });
 
         foreach (var command in this._commands.OrderBy(command => command.Name))
         {
