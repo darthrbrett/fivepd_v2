@@ -114,6 +114,13 @@ export class ReportsComponent implements OnInit {
   incidentReports?: Page<MappedVariableDataEntity>;
   incidentReportColumns: Column<MappedVariableDataEntity>[] = [];
 
+  ticketCollation: Collation = {
+    Page: 1,
+    Filters: {},
+  };
+  tickets?: Page<MappedVariableDataEntity>;
+  ticketColumns: Column<MappedVariableDataEntity>[] = [];
+
   constructor(
     private readonly store: Store<GlobalState>,
     private readonly _variableDataService: VariableDataService,
@@ -132,6 +139,7 @@ export class ReportsComponent implements OnInit {
   ngOnInit(): void {
     this.getArrestReports();
     this.getIncidentReports();
+    this.getTickets();
   }
 
   private getArrestReportAttributes(): VariableDataAttribute[] {
@@ -355,6 +363,62 @@ export class ReportsComponent implements OnInit {
     });
   }
 
+  getTickets(): void {
+    this._variableDataService.getEntitiesPageable(CoreSetId.PedTicket, this.ticketCollation).subscribe(wrapper => {
+      this.tickets = wrapper.page;
+      const ticketAttributes = wrapper.attributes
+        .filter(attribute => attribute.Name !== 'CitationId')
+        .map(attribute => attribute.Name === 'Fine'
+          ? {...attribute, Label: 'Base scheduled fine ($)'}
+          : attribute);
+      this.ticketColumns = mapAttributesToGridColumns(ticketAttributes, [
+        {
+          index: 0,
+          item: new Column<MappedVariableDataEntity>({
+            header: 'LABEL.ID.SHORT.SINGULAR',
+            valueResolver: item => item.Id.toString(),
+          }),
+        },
+      ]);
+
+      const citationOptions = this._variableDataService.getSetAttributes(CoreSetId.PedTicket)
+        .find(attribute => attribute.Name === 'CitationIds')?.Options?.Items ?? {};
+      this.ticketColumns = this.ticketColumns.map(column => column.accessorKey === 'CitationIds'
+        ? new Column<MappedVariableDataEntity>({
+          header: column.header,
+          valueResolver: item => (Array.isArray((item as any).CitationIds) ? (item as any).CitationIds as number[] : [])
+            .map(id => citationOptions[id] ?? 'Unknown (' + id + ')')
+            .join('; '),
+        })
+        : column);
+
+      this.ticketColumns.push({
+        header: 'Actions',
+        show: () => true,
+        actions: [
+          {
+            type: 'button',
+            label: this._localization.translate('ACTION.VIEW.TITLE'),
+            show: () => true,
+            onClick: entity => {
+              this._modal.open(ModalEntityViewComponent, {
+                title: 'LABEL.TICKET.SINGULAR',
+                columns: 2,
+              }, new Map().set(ENTITY, entity).set(ATTRIBUTES, ticketAttributes))
+                .result
+                .pipe(this._modal.close())
+                .subscribe();
+            }
+          },
+        ],
+      });
+    });
+  }
+
+  onTicketCollationChange(collation: Collation): void {
+    this.ticketCollation = collation;
+    this.getTickets();
+  }
   onIncidentReportCollationChange(collation: Collation): void {
     this.incidentReportCollation = collation;
     this.getIncidentReports();
