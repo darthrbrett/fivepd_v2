@@ -79,7 +79,10 @@ export class CitizenDatabaseIdComponent {
     map(entities => entities.map(x => this._variableDataService.mapEntityValues({
       entity: x,
       attributes: this._variableDataService.getSetAttributes(CoreSetId.PedTicket)
-        .filter(attribute => attribute.Name !== 'CitationId'),
+        .filter(attribute => attribute.Name !== 'CitationId')
+        .map(attribute => attribute.Name === 'Fine'
+          ? {...attribute, Label: 'Base scheduled fine ($)'}
+          : attribute),
     }))),
   );
 
@@ -141,7 +144,7 @@ export class CitizenDatabaseIdComponent {
 
     const legacyAttribute = setId === CoreSetId.PedTicket ? 'CitationId' : 'ChargeId';
     const readonlyAttributes = setId === CoreSetId.PedTicket
-      ? ['Offense', 'Fine']
+      ? ['Offense', 'Fine', 'Surcharge', 'CourtCosts', 'TotalFine']
       : ['TotalFine', 'JailTimeMinutes'];
 
     return attributes
@@ -165,15 +168,28 @@ export class CitizenDatabaseIdComponent {
       .filter((label): label is string => typeof label === 'string');
 
     if (setId === CoreSetId.PedTicket) {
-      const fine = selectedLabels.reduce((total, label) => {
-        const match = label.match(/\(\$(\d+)\)/);
-        return total + (match ? Number(match[1]) : 0);
-      }, 0);
+      const citationDetails = selectedLabels
+        .map(label => {
+          const match = label.match(/\\(\\$(\\d+);\\s*(\\d+(?:\\.\\d+)?)%;\\s*\\$(\\d+(?:\\.\\d+)?) court cost\\)/);
+          return match
+            ? {fine: Number(match[1]), surchargePercent: Number(match[2]), courtCost: Number(match[3])}
+            : null;
+        })
+        .filter((item): item is {fine: number; surchargePercent: number; courtCost: number} => item !== null);
+      const baseFine = citationDetails.reduce((total, item) => total + item.fine, 0);
+      const surchargePercent = citationDetails[0]?.surchargePercent ?? 15;
+      const courtCost = citationDetails.length ? citationDetails[0].courtCost : 0;
+      const surcharge = Math.round((baseFine * surchargePercent / 100) * 100) / 100;
+      const totalFine = baseFine + surcharge + courtCost;
+      const currency = (amount: number) => `$${amount.toFixed(2)}`;
 
       return {
         ...values,
-        Offense: selectedLabels.map(label => label.replace(/\s*\(\$\d+\)$/, '')).join('; '),
-        Fine: fine,
+        Offense: selectedLabels.map(label => label.replace(/\\s*\\(\\$\\d+;.*\\)$/, '')).join('; '),
+        Fine: baseFine,
+        Surcharge: currency(surcharge),
+        CourtCosts: currency(courtCost),
+        TotalFine: currency(totalFine),
       };
     }
 
