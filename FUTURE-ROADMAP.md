@@ -52,7 +52,20 @@ These are the near-term priorities before expanding into larger systems.
 - Allow officers to request backup, EMS, and tow assistance through dispatch/radio workflows.
 - Track response, arrival, scene, and clear status.
 
-### 4. Two-way voice interaction
+### 4. AI backup and support units
+
+**Status:** Planned
+
+- Allow officers to request AI patrol backup through the in-game interaction, radio, or dispatch system.
+- Spawn or assign nearby AI units from configurable departments and patrol areas.
+- Give responding units believable dispatch acknowledgements, sirens/lights behavior, routes, and arrival notifications.
+- Support configurable response types, including routine assistance, urgent backup, perimeter support, and scene security.
+- Have AI units assist safely at scenes, follow officer instructions where practical, and disengage or return to patrol when cleared.
+- Prevent duplicate assignments and track each AI unit's response and status.
+- Add server-owner controls for unit availability, response distance, driving behavior, dispatch frequency, and performance limits.
+- Keep AI backup optional and separate from player-controlled backup requests.
+
+### 5. Two-way voice interaction
 
 **Status:** Planned — optional capability
 
@@ -61,7 +74,7 @@ These are the near-term priorities before expanding into larger systems.
 - Text-only fallback so voice services are never required to use core FivePD features.
 - Server-owner controls for enabling, disabling, and configuring voice features.
 
-### 5. Ped interaction and interview system
+### 6. Ped interaction and interview system
 
 **Status:** Planned
 
@@ -74,7 +87,7 @@ These are the near-term priorities before expanding into larger systems.
 - Keep searches, consent, detention, and arrest as distinct actions with appropriate gameplay rules.
 - Consider optional AI-generated dialogue as a later enhancement, with a reliable built-in dialogue fallback and server-owner controls.
 
-### 6. AI patrol units
+### 7. AI patrol units
 
 **Status:** Long-term idea
 
@@ -83,7 +96,7 @@ These are the near-term priorities before expanding into larger systems.
 - Ambient radio traffic and dispatch chatter.
 - Server-owner controls for density, behavior, and performance impact.
 
-### 6. MDT / CAD integration
+### 8. MDT / CAD integration
 
 **Status:** Planned
 
