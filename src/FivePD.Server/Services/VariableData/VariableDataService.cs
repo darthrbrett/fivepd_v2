@@ -173,7 +173,7 @@ public class VariableDataService : IVariableDataService, IInternalVariableDataSe
             {
                 var configuredCitations = attributes.FirstOrDefault(attr => attr.Name == "CitationIds");
                 var existingCitations = set.Attributes.FirstOrDefault(attr => attr.Name == "CitationIds");
-                if (configuredCitations is not null && existingCitations is not null && existingCitations.AddonId == "FivePD")
+                if (configuredCitations is not null && existingCitations is not null && (existingCitations.AddonId == "FivePD" || existingCitations.AddonId == "FivePD Gamemode"))
                 {
                     this._variableDataAttributeRepository.Update(existingCitations, x =>
                     {
