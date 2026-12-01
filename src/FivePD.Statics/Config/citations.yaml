@@ -9,6 +9,8 @@
   Name: "Speeding - 1 to 5 MPH Over"
   Category: "Moving Violation"
   Fine: 30
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 102
@@ -16,6 +18,8 @@
   Name: "Speeding - 6 to 10 MPH Over"
   Category: "Moving Violation"
   Fine: 55
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 103
@@ -23,6 +27,8 @@
   Name: "Speeding - 11 to 15 MPH Over"
   Category: "Moving Violation"
   Fine: 105
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 104
@@ -30,6 +36,8 @@
   Name: "Speeding - 16 to 20 MPH Over"
   Category: "Moving Violation"
   Fine: 120
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 105
@@ -37,6 +45,8 @@
   Name: "Speeding - 21+ MPH Over (Base $140; add $5 per MPH over 20)"
   Category: "Moving Violation"
   Fine: 140
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 106
@@ -44,6 +54,8 @@
   Name: "Speeding - Road Work Zone (1 to 10 MPH Over)"
   Category: "Work Zone Moving Violation"
   Fine: 195
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 107
@@ -51,6 +63,8 @@
   Name: "Speeding - Road Work Zone (11 to 20 MPH Over)"
   Category: "Work Zone Moving Violation"
   Fine: 390
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 108
@@ -58,6 +72,8 @@
   Name: "Speeding - Road Work Zone (21 to 25 MPH Over)"
   Category: "Work Zone Moving Violation"
   Fine: 645
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 109
@@ -65,6 +81,8 @@
   Name: "Speeding - Road Work Zone (More Than 25 MPH Over)"
   Category: "Work Zone Moving Violation"
   Fine: 1285
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 110
@@ -72,6 +90,8 @@
   Name: "Operating a Non-Registered Vehicle"
   Category: "Registration"
   Fine: 70
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 111
@@ -79,6 +99,8 @@
   Name: "Failure to Prove Financial Liability Coverage - No Accident"
   Category: "Insurance"
   Fine: 325
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 112
@@ -86,6 +108,8 @@
   Name: "Failure to Prove Financial Liability Coverage - Accident"
   Category: "Insurance"
   Fine: 645
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 113
@@ -93,6 +117,8 @@
   Name: "Failure to Carry Registration Card"
   Category: "Registration"
   Fine: 30
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 114
@@ -100,6 +126,8 @@
   Name: "Registration Violation"
   Category: "Registration"
   Fine: 30
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 115
@@ -107,6 +135,8 @@
   Name: "Failure to Display Registration Plate"
   Category: "Registration"
   Fine: 30
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 116
@@ -114,6 +144,8 @@
   Name: "Failure to Maintain Registration Plate"
   Category: "Registration"
   Fine: 30
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 117
@@ -121,6 +153,8 @@
   Name: "Operating Without a Valid Driver's License or Permit"
   Category: "License"
   Fine: 260
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 118
@@ -128,6 +162,8 @@
   Name: "Violation of Instruction Permit"
   Category: "License"
   Fine: 70
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 119
@@ -135,6 +171,8 @@
   Name: "Violation of Graduated Driver's License Conditions"
   Category: "License"
   Fine: 70
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 120
@@ -142,6 +180,8 @@
   Name: "Violation of Restricted License Conditions"
   Category: "License"
   Fine: 70
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 121
@@ -149,6 +189,8 @@
   Name: "Unlawful Use of Driver's License or ID"
   Category: "License"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 122
@@ -156,6 +198,8 @@
   Name: "Failure to Comply with Order of Peace Officer"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 123
@@ -163,6 +207,8 @@
   Name: "Failure to Obey Traffic Control Device"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 124
@@ -170,6 +216,8 @@
   Name: "Failure to Stop for Steady Red Signal"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 125
@@ -177,6 +225,8 @@
   Name: "Leaving Scene of Property-Damage Accident"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 126
@@ -184,6 +234,8 @@
   Name: "Striking Unattended Vehicle and Leaving Scene"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 127
@@ -191,6 +243,8 @@
   Name: "Use of Electronic Communications Device While Driving"
   Category: "Moving Violation"
   Fine: 100
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 128
@@ -198,6 +252,8 @@
   Name: "Careless Driving"
   Category: "Moving Violation"
   Fine: 50
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 129
@@ -205,6 +261,8 @@
   Name: "Failure to Maintain Control / Reduce Speed"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 130
@@ -212,6 +270,8 @@
   Name: "Failure to Maintain Minimum Speed"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 131
@@ -219,6 +279,8 @@
   Name: "Excessive Speed on Bridge"
   Category: "Moving Violation"
   Fine: 70
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 132
@@ -226,6 +288,8 @@
   Name: "Driving on Wrong Side of Two-Way Highway"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 133
@@ -233,6 +297,8 @@
   Name: "Unsafe Passing"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 134
@@ -240,6 +306,8 @@
   Name: "Improper Lane Change"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 135
@@ -247,6 +315,8 @@
   Name: "Following Too Closely"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 136
@@ -254,6 +324,8 @@
   Name: "Turning from Improper Lane"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 137
@@ -261,6 +333,8 @@
   Name: "Improper U-Turn on Curve or Hill"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 138
@@ -268,6 +342,8 @@
   Name: "Unsafe Turn or Failure to Signal"
   Category: "Moving Violation"
   Fine: 135
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 139
@@ -275,6 +351,8 @@
   Name: "Failure to Give Continuous Turn Signal"
   Category: "Moving Violation"
   Fine: 50
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 140
@@ -282,6 +360,8 @@
   Name: "Failure to Signal Stop or Rapid Deceleration"
   Category: "Moving Violation"
   Fine: 50
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 141
@@ -289,6 +369,8 @@
   Name: "Signal Light Requirement"
   Category: "Equipment"
   Fine: 30
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 142
@@ -296,6 +378,8 @@
   Name: "Incorrect Hand Signal"
   Category: "Moving Violation"
   Fine: 50
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 143
@@ -303,6 +387,8 @@
   Name: "Open Container - Driver 21 or Older"
   Category: "Alcohol-Related"
   Fine: 260
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 144
@@ -310,5 +396,7 @@
   Name: "Open Container - Passenger 21 or Older"
   Category: "Alcohol-Related"
   Fine: 260
+  SurchargePercent: 15
+  CourtCost: 55
   JailTimeMinutes: 0
   Enabled: true
