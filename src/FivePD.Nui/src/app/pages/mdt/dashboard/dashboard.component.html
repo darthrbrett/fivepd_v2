@@ -76,6 +76,13 @@
     </div>
   </app-container>
 
+  <app-grid [title]="'LABEL.DEPARTMENT.PLURAL' | translate"
+            [data]="departments$ | async"
+            [rowLinkResolver]="departmentsRowLinkResolver"
+            [columns]="departmentsColumnDef"
+            (onCollationChange)="departmentsCollation$.next($event)"
+            (onCellAction)="departmentsCollation$.next(departmentsCollation$.value)"/>
+
   <app-grid [title]="'LABEL.ACTIVE_INCIDENT.PLURAL' | translate"
             [data]="incidents$ | async"
             [columns]="incidentsColumnDef"
@@ -86,11 +93,5 @@
             [columns]="unitsColumnDef"
             [showPagination]="false"/>
 
-  <app-grid [title]="'LABEL.DEPARTMENT.PLURAL' | translate"
-            [data]="departments$ | async"
-            [rowLinkResolver]="departmentsRowLinkResolver"
-            [columns]="departmentsColumnDef"
-            (onCollationChange)="departmentsCollation$.next($event)"
-            (onCellAction)="departmentsCollation$.next(departmentsCollation$.value)"/>
 
 </app-container>
