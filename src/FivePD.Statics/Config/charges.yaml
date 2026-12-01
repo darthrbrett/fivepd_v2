@@ -12,7 +12,7 @@
   JailTimeMinutes: 5
   Enabled: true
 - Id: 2
-  Code: "Iowa Code §716.7"
+  Code: "Iowa Code §716.7; §716.8(1)"
   Name: "Criminal Trespass"
   Category: "Generally Simple Misdemeanor"
   Fine: 300
@@ -174,9 +174,9 @@
   JailTimeMinutes: 5
   Enabled: true
 - Id: 25
-  Code: "Iowa Code §713.6A"
-  Name: "Burglary in the Third Degree"
-  Category: "Class D Felony"
+  Code: "Iowa Code §713.4"
+  Name: "Attempted Burglary in the First Degree"
+  Category: "Class C Felony"
   Fine: 3000
   JailTimeMinutes: 35
   Enabled: true
@@ -244,7 +244,7 @@
   JailTimeMinutes: 25
   Enabled: true
 - Id: 35
-  Code: "Iowa Code §716.6(1)(b)"
+  Code: "Iowa Code §716.6(1)"
   Name: "Criminal Mischief in the Fourth Degree"
   Category: "Serious Misdemeanor"
   Fine: 700
