@@ -30,6 +30,7 @@ internal class InteractionService : IInteractionService, IOnInit
     private readonly ITaskService _taskService;
 
     private Ped _currentlyFollowingPed;
+    private Ped _currentlyEscortingPed;
 
     /// <summary>
     /// Initializes a new instance of
@@ -116,6 +117,15 @@ internal class InteractionService : IInteractionService, IOnInit
             "Requesting identification",
             750,
             this.TryAskPedForId,
+            canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
+
+        this._controlService.RegisterMomentaryKeybind(
+            "fivepd_escort_ped",
+            "K",
+            "Escort or release the nearest handcuffed pedestrian",
+            "Escorting pedestrian",
+            500,
+            this.TryTogglePedEscort,
             canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
 
         this._controlService.RegisterMomentaryKeybind(
@@ -321,6 +331,43 @@ internal class InteractionService : IInteractionService, IOnInit
         {
             Title = "FivePD",
             Message = ped.IsCuffed ? "Removing handcuffs..." : "Applying handcuffs...",
+        });
+    }
+
+    private void TryTogglePedEscort()
+    {
+        if (this._currentlyEscortingPed is not null)
+        {
+            var pedToRelease = this._currentlyEscortingPed;
+            this._currentlyEscortingPed = null;
+            _ = this._pedService.SetEscortAsync(pedToRelease, false);
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Escort",
+                Message = "Pedestrian escort stopped.",
+            });
+            return;
+        }
+
+        var ped = this.GetLikelyTargetEntity<Ped>();
+        if (ped is null || ped.IsDead || ped.IsPlayer || ped.IsInVehicle() || !ped.IsCuffed ||
+            !Cfx.API.NetworkGetEntityIsNetworked(ped.Handle) ||
+            !ped.IsInRangeOf(Game.PlayerPed.Position, 3f))
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Escort",
+                Message = "Move within 3 metres of a handcuffed pedestrian to escort them.",
+            });
+            return;
+        }
+
+        this._currentlyEscortingPed = ped;
+        _ = this._pedService.SetEscortAsync(ped, true);
+        this._gameNotificationService.Notify(new GameNotificationOptions
+        {
+            Title = "Escort",
+            Message = "Pedestrian is following you. Press K again to stop escorting.",
         });
     }
 
