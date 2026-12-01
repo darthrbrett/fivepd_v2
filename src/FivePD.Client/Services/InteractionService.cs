@@ -117,6 +117,15 @@ internal class InteractionService : IInteractionService, IOnInit
             750,
             this.TryAskPedForId,
             canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
+
+        this._controlService.RegisterMomentaryKeybind(
+            "fivepd_take_ped_into_custody",
+            "J",
+            "Place the nearest handcuffed pedestrian into a patrol vehicle",
+            "Taking pedestrian into custody",
+            750,
+            this.TryTakePedIntoCustody,
+            canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
     }
 
     /// <inheritdoc/>
@@ -329,6 +338,66 @@ internal class InteractionService : IInteractionService, IOnInit
         {
             Title = "FivePD",
             Message = ped.IsCuffed ? "Removing handcuffs..." : "Applying handcuffs...",
+        });
+    }
+
+    private void TryTakePedIntoCustody()
+    {
+        var ped = this.GetLikelyTargetEntity<Ped>();
+        if (ped is null || ped.IsDead || ped.IsPlayer || ped.IsInVehicle() ||
+            !Cfx.API.NetworkGetEntityIsNetworked(ped.Handle) ||
+            !ped.IsInRangeOf(Game.PlayerPed.Position, 3f))
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Custody",
+                Message = "Move within 3 metres of a handcuffed pedestrian.",
+            });
+            return;
+        }
+
+        if (!ped.IsCuffed)
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Custody",
+                Message = "The pedestrian must be handcuffed before being taken into custody.",
+            });
+            return;
+        }
+
+        var policeVehicle = World.GetAllVehicles()
+            .Where(vehicle =>
+                Cfx.API.NetworkGetEntityIsNetworked(vehicle.Handle) &&
+                vehicle.IsInRangeOf(ped.Position, 8f) &&
+                this._vehicleConfigService.IsPoliceVehicle(vehicle))
+            .OrderBy(vehicle => World.GetDistance(vehicle.Position, ped.Position))
+            .FirstOrDefault();
+
+        if (policeVehicle is null)
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Custody",
+                Message = "Bring a configured patrol vehicle within 8 metres.",
+            });
+            return;
+        }
+
+        if (this._taskService.EnterVehicle(ped, policeVehicle) == 0)
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Custody",
+                Message = "No available passenger or rear seat in the patrol vehicle.",
+            });
+            return;
+        }
+
+        this._gameNotificationService.Notify(new GameNotificationOptions
+        {
+            Title = "Custody",
+            Message = "Pedestrian is being placed into the patrol vehicle.",
         });
     }
 
