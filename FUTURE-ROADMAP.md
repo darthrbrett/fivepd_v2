@@ -1,35 +1,111 @@
-# FivePD V2 Future Roadmap
+# FivePD V2 Development Roadmap
 
-This document tracks planned ideas for future development. Items listed here are proposals and are not implemented unless explicitly marked otherwise.
+This is the central planning document for FivePD V2. It tracks stabilization work, planned features, and longer-term ideas. A roadmap item is **not implemented** until it is delivered in code, passes the project checks, and is documented in a release.
 
-## AI Dispatch and Interactive Police Radio
+## Current release and development status
 
-**Status:** Planned — future development, after current stabilization work.
+- **Latest community release:** [FivePD v2.0.4 Community](https://github.com/darthrbrett/fivepd_v2/releases/tag/v2.0.4-community)
+- **Active development branch:** `development/v2-stabilization`
+- **Release workflow:** [GitHub Actions](https://github.com/darthrbrett/fivepd_v2/actions)
+- Community releases are prereleases and should be tested on a development server before production use.
 
-Build an integrated dispatch and radio system so officers can communicate with an AI dispatcher and receive dynamic calls.
+## Current stabilization priorities
 
-### Planned capabilities
+These are the near-term priorities before expanding into larger systems.
 
-- **AI dispatcher:** Voice announcements and text-based dispatch, including on-duty greetings, radio checks, call assignments, acknowledgements, and call-clearance handling.
-- **Two-way radio:** In-game radio interface with push-to-talk, configurable channels, and department-specific channel access.
-- **Voice interaction:** Optional speech-to-text commands and spoken responses, with a text-only fallback for players who do not use voice.
-- **Dynamic call assignment:** Generate and assign calls using officer location, department, unit availability, and configured dispatch areas.
-- **Unit status:** Track common statuses such as 10-8 (available), 10-6 (busy), 10-7 (out of service), and 10-23 (on scene).
-- **Support requests:** Allow officers to request backup, EMS, or tow assistance through the radio and dispatch workflow.
-- **AI units:** Later expansion for AI patrol units, response coordination, and radio chatter.
-- **CAD integration:** Keep dispatch events, unit status, call history, and assignments synchronized with the MDT.
+- [ ] Make department selection, joining, and leaving reliable and clear.
+- [ ] Make on-duty/off-duty actions easy to discover; provide direct commands as a fallback to the dispatch menu.
+- [ ] Verify unit creation, joining, callsign assignment, and unit status updates in a live FiveM server.
+- [ ] Improve MDT layout, scrolling, labels, and small-screen behavior.
+- [ ] Verify reports, charges, citations, and configuration behavior end-to-end.
+- [ ] Keep startup, database initialization, and resource packaging reliable.
+- [ ] Add regression tests for every repaired workflow where practical.
 
-### Suggested implementation phases
+## Planned feature roadmap
 
-1. Radio interface, channels, and basic status controls.
-2. AI dispatcher announcements with a text-only fallback.
-3. Call generation, assignment, acknowledgement, and clearance.
-4. Optional two-way voice interaction and radio commands.
-5. AI patrol units, backup coordination, and ambient radio chatter.
-6. Full MDT/CAD history, configuration, and server-owner controls.
+### 1. Radio interface and unit status
 
-### Configuration goals
+**Status:** Planned
 
-Server owners should be able to choose text-only dispatch, voice announcements, or full voice interaction; configure departments and channels; and enable or disable individual features. The system should be modular so voice services are optional and the core resource remains usable without them.
+- Dedicated in-game radio interface with push-to-talk.
+- Configurable radio channels and department-specific access.
+- Clear unit status controls and status history.
+- Common statuses such as 10-8 (available), 10-6 (busy), 10-7 (out of service), and 10-23 (on scene).
+- Text-based radio messages as a fallback when voice is unavailable.
 
-**Priority note:** Keep this on the future roadmap. Do not interrupt current stabilization and live-server fixes to begin this feature prematurely.
+### 2. AI dispatcher
+
+**Status:** Planned — after core stabilization
+
+- On-duty greetings and radio checks.
+- Voice announcements and matching text dispatch messages.
+- Call assignments, acknowledgements, updates, and call-clearance handling.
+- Dispatch decisions based on officer location, department, unit availability, and configured dispatch areas.
+- Configurable dispatcher personality, voice, and announcement frequency.
+
+### 3. Dynamic call generation and support requests
+
+**Status:** Planned
+
+- Generate and prioritize calls based on configured callout pools and server activity.
+- Assign calls to eligible units and prevent unsuitable duplicate assignments.
+- Allow officers to request backup, EMS, and tow assistance through dispatch/radio workflows.
+- Track response, arrival, scene, and clear status.
+
+### 4. Two-way voice interaction
+
+**Status:** Planned — optional capability
+
+- Optional speech-to-text radio commands.
+- Optional spoken dispatcher responses.
+- Text-only fallback so voice services are never required to use core FivePD features.
+- Server-owner controls for enabling, disabling, and configuring voice features.
+
+### 5. AI patrol units
+
+**Status:** Long-term idea
+
+- Optional AI patrol units and coordinated responses.
+- AI backup and scene support.
+- Ambient radio traffic and dispatch chatter.
+- Server-owner controls for density, behavior, and performance impact.
+
+### 6. MDT / CAD integration
+
+**Status:** Planned
+
+- Synchronize radio traffic, call assignments, unit status, and incident history with the MDT.
+- Searchable dispatch and call history.
+- Department-specific configuration and permissions.
+- Auditable status and assignment changes.
+
+## Charges, citations, reports, and custody
+
+**Status:** Existing foundations; further integration and live testing required.
+
+- Keep charges and citations customizable by server owners.
+- Improve report workflows and connect report data to incidents and involved persons.
+- Validate fine and jail-time calculations against configured charges.
+- Treat actual fine collection, jail transport, and custody enforcement as separate features until implemented and tested.
+
+## Callout framework
+
+**Status:** Starter framework exists; expansion required.
+
+- Maintain a clear base callout structure and documented extension points.
+- Add validated examples for callout authors.
+- Implement and test suspect/vehicle spawning, pursuit behavior, cleanup, and callout completion before describing the framework as production-ready.
+
+## Development and release principles
+
+1. Stabilization and regressions come before large new systems.
+2. Keep changes on `development/v2-stabilization`; do not push unfinished work to `master`.
+3. Run the full CI workflow before publishing a community release.
+4. Clearly distinguish code-complete, CI-verified, and live-server-tested features.
+5. Preserve previous release assets so server owners can roll back.
+6. Back up resource files, configuration, and database before installing updates.
+7. Keep optional systems modular and configurable, and avoid making external voice services mandatory.
+
+## Completed work and release history
+
+Use [GitHub Releases](https://github.com/darthrbrett/fivepd_v2/releases) for the authoritative list of shipped changes and downloadable versions. Move roadmap items to completed only after the corresponding implementation and verification are recorded in a release.
