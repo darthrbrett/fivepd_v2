@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CitizenDatabaseIdComponent } from './citizen-database-id.component';
 import { CoreSetId } from '@enums';
+import { AttributeDataType } from '@models';
 import { TestHelperModule } from "../../../../../test-helpers/test-helper.module";
 import { RouterTestingModule } from "@angular/router/testing";
 
@@ -34,7 +35,11 @@ describe('CitizenDatabaseIdComponent', () => {
     const variableDataService = (component as any)['_variableDataService'];
     spyOn(variableDataService, 'getSetAttributes').and.returnValue([
       {
+        Id: 1,
         Name: 'CitationIds',
+        DataType: AttributeDataType.IntegerList,
+        Required: true,
+        AddonId: 'FivePD',
         Options: {
           Items: {
             101: 'Iowa Code §321.285 - Speeding 1-5 MPH Over ($30; 15%; $55 court cost)',
