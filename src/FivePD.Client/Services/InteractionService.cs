@@ -98,6 +98,15 @@ internal class InteractionService : IInteractionService, IOnInit
             Controls.EnterVehicleAsPassenger.TimeToHoldInMs,
             this.EnterVehicleAsPassenger,
             canInvokeOnPress: () => !Game.PlayerPed.IsInVehicle());
+
+        this._controlService.RegisterMomentaryKeybind(
+            "fivepd_cuff_ped",
+            "G",
+            "Cuff or uncuff the nearest stopped pedestrian",
+            "Cuffing pedestrian",
+            750,
+            this.TryCuffPed,
+            canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
     }
 
     /// <inheritdoc/>
@@ -209,6 +218,45 @@ internal class InteractionService : IInteractionService, IOnInit
         }
 
         BaseScript.TriggerServerEvent(Events.Generic.Callback, eventId, "-1");
+    }
+
+    private void TryCuffPed()
+    {
+        var ped = this.GetLikelyTargetEntity<Ped>();
+        if (ped is null || ped.IsDead || ped.IsPlayer || ped.IsInVehicle() ||
+            !Cfx.API.NetworkGetEntityIsNetworked(ped.Handle) ||
+            !ped.IsInRangeOf(Game.PlayerPed.Position, 2.2f))
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "FivePD",
+                Message = "Move closer to a pedestrian to cuff them.",
+            });
+            return;
+        }
+
+        var fPed = this._pedService.GeneratePed(ped);
+        if (fPed is null)
+        {
+            return;
+        }
+
+        if (!ped.IsCuffed && !fPed.Stopped.Value)
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "FivePD",
+                Message = "Stop the pedestrian before attempting to handcuff them.",
+            });
+            return;
+        }
+
+        this._ = this._pedService.ToggleCuffsAsync(ped);
+        this._gameNotificationService.Notify(new GameNotificationOptions
+        {
+            Title = "FivePD",
+            Message = ped.IsCuffed ? "Removing handcuffs..." : "Applying handcuffs...",
+        });
     }
 
     private void TryAlertEntity()
