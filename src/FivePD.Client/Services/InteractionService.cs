@@ -71,6 +71,7 @@ internal class InteractionService : IInteractionService, IOnInit
     {
         this._eventHandlerDictionary[Events.Interaction.GetTargetedEntity] += new Action<string, string>(this.GetTargetedEntityServer);
         this._eventHandlerDictionary[Events.Interaction.ToggleFollowPlayer] += new Action<int, bool>(this.ToggleFollowPlayer);
+        this._eventHandlerDictionary[Events.Ped.IdentityResult] += new Action<string>(this.ShowPedIdentity);
 
         this._controlService.RegisterMomentaryKeybind(
             Controls.TryAlertEntity.Id,
@@ -106,6 +107,15 @@ internal class InteractionService : IInteractionService, IOnInit
             "Cuffing pedestrian",
             750,
             this.TryCuffPed,
+            canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
+
+        this._controlService.RegisterMomentaryKeybind(
+            "fivepd_ask_ped_id",
+            "H",
+            "Ask the nearest stopped pedestrian for ID",
+            "Requesting identification",
+            750,
+            this.TryAskPedForId,
             canInvokeOnPress: () => this._localPlayerService.Player.DutyStatus.Value == FDutyStatus.OnDuty && !Game.PlayerPed.IsInVehicle());
     }
 
@@ -218,6 +228,69 @@ internal class InteractionService : IInteractionService, IOnInit
         }
 
         BaseScript.TriggerServerEvent(Events.Generic.Callback, eventId, "-1");
+    }
+
+    private void TryAskPedForId()
+    {
+        var ped = this.GetLikelyTargetEntity<Ped>();
+        if (ped is null || ped.IsDead || ped.IsPlayer || ped.IsInVehicle() ||
+            !Cfx.API.NetworkGetEntityIsNetworked(ped.Handle) ||
+            !ped.IsInRangeOf(Game.PlayerPed.Position, 2.5f))
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Identification",
+                Message = "Move closer to a pedestrian to request identification.",
+            });
+            return;
+        }
+
+        var fPed = this._pedService.GeneratePed(ped);
+        if (fPed is null || (!fPed.Stopped.Value && !ped.IsCuffed))
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Identification",
+                Message = "The pedestrian must be stopped before you can request ID.",
+            });
+            return;
+        }
+
+        BaseScript.TriggerServerEvent(Events.Ped.GetIdentity, ped.NetworkId);
+        this._gameNotificationService.Notify(new GameNotificationOptions
+        {
+            Title = "Identification",
+            Message = "Requesting identification from the pedestrian...",
+        });
+    }
+
+    private void ShowPedIdentity(string serializedIdentity)
+    {
+        var identity = JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(serializedIdentity);
+        if (identity is null || identity["Success"]?.Value<bool>() != true)
+        {
+            this._gameNotificationService.Notify(new GameNotificationOptions
+            {
+                Title = "Identification",
+                Message = "The pedestrian could not provide valid identification.",
+                Timeout = 6000,
+            });
+            return;
+        }
+
+        var name = $"{identity["Firstname"]?.Value<string>()} {identity["Lastname"]?.Value<string>()}".Trim();
+        var birthdate = identity["Birthdate"]?.Value<string>() ?? "Unknown";
+        var gender = identity["Gender"]?.Value<string>() ?? "Unknown";
+        var idNumber = identity["IdNumber"]?.Value<string>() ?? "Unknown";
+        var warrants = identity["Warrants"]?.ToObject<List<string>>() ?? new List<string>();
+        var warrantText = warrants.Count == 0 ? "No active warrants" : $"WARRANTS: {string.Join(", ", warrants)}";
+
+        this._gameNotificationService.Notify(new GameNotificationOptions
+        {
+            Title = "IDENTIFICATION VERIFIED",
+            Message = $"NAME: {name}\nDOB: {birthdate}\nGENDER: {gender}\nID: {idNumber}\n{warrantText}",
+            Timeout = 10000,
+        });
     }
 
     private void TryCuffPed()
