@@ -150,7 +150,11 @@ export class CitizenDatabaseIdComponent {
     return attributes
       .filter(attribute => attribute.Name !== legacyAttribute)
       .map(attribute => readonlyAttributes.includes(attribute.Name)
-        ? {...attribute, Readonly: true}
+        ? {
+          ...attribute,
+          Readonly: true,
+          ...(setId === CoreSetId.PedTicket ? {Hidden: true} : {}),
+        }
         : attribute);
   }
 
