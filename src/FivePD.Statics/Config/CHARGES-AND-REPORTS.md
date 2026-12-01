@@ -15,12 +15,19 @@ The `Fine` and `JailTimeMinutes` fields in `charges.yaml` are **FivePD gameplay 
 
 ## Traffic citations
 
-Citation `Fine` values are the **scheduled base fines** listed in the July 2026 compendium. They do not include the separate 15% crime-services surcharge or court costs. The current FivePD ticket form totals the configured base fines only; it does not calculate court surcharges, court costs, unsecured bonds, or variable penalties.
+Citation `Fine` values are the **scheduled base fines** listed in the July 2026 compendium. Each citation also carries configurable `SurchargePercent` (default 15) and `CourtCost` (default $55) values. The MDT calculates and records these separately:
+
+- **Base scheduled fine** — sum of the selected citation base fines
+- **Crime services surcharge** — configured percentage of the combined base fine
+- **Scheduled-violation court cost** — applied once to the ticket, not once per selected line
+- **Total amount due** — base fine + surcharge + court cost
+
+The total is calculated when the ticket is submitted and stored with the ticket. The ticket form hides calculated fields during entry and shows the itemized amounts on the saved ticket. The calculation is intended for scheduled violations; do not use it for a non-scheduled offense or a citation requiring a mandatory court appearance.
 
 Important compendium rules that officers and server owners should account for:
 
-- Scheduled violations generally add a 15% crime-services surcharge and $55 scheduled-violation court cost to the base fine.
-- Speeding over 20 MPH has a variable additional amount: the schedule starts at $140 and adds $5 for each MPH over 20.
+- Scheduled violations generally add a 15% crime-services surcharge and $55 scheduled-violation court cost to the base fine. Parking ordinance citations have a separate cost calculation and are not included in the current catalog.
+- Speeding over 20 MPH has a variable additional amount: the schedule is $140 at 21 MPH over and adds $5 for each additional MPH over 20. The current catalog's 21+ entry is a starting amount; officers must adjust for the exact speed or use the applicable individual schedule row.
 - Moving violations in road work zones can have doubled fines; speeding has its own road-work-zone schedule.
 - Some circumstances require a court appearance rather than a payable scheduled citation, including certain death, serious-injury, accident, immediate-threat, and other statutory situations.
 - Some offenses listed in the compendium are non-scheduled and require court handling; they should not be treated as ordinary pay-by-mail citations.
@@ -43,7 +50,8 @@ Each entry has a stable numeric `Id`, a `Code`, a display `Name`, a `Category`, 
 
 - Officers can select multiple citations from the configured catalog.
 - The offense description is populated from the selected citation names.
-- The ticket fine is calculated as the sum of the selected scheduled base fines when the ticket is submitted.
+- The base fine, surcharge, court cost, and total due are calculated when the ticket is submitted.
+- The court cost is applied once per ticket. If a future catalog includes multiple court-cost types on one ticket, the current calculation uses the first selected citation's court-cost setting.
 - The officer still supplies the ticket location.
 
 These totals are report values only. This does not automatically charge a player's bank account, issue jail time in-game, or apply an enforcement action. Older single-selection fields are retained in existing databases for compatibility but are no longer used by the updated forms.
