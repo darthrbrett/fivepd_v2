@@ -251,7 +251,7 @@ internal class InteractionService : IInteractionService, IOnInit
             return;
         }
 
-        this._ = this._pedService.ToggleCuffsAsync(ped);
+        _ = this._pedService.ToggleCuffsAsync(ped);
         this._gameNotificationService.Notify(new GameNotificationOptions
         {
             Title = "FivePD",
