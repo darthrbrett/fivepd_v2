@@ -4,6 +4,7 @@ using FivePD.Common;
 using FivePD.Common.DTO;
 using FivePD.Server.Attributes;
 using FivePD.Server.EntityWrappers;
+using FivePD.Server.EntityWrappers.PedWrapper.States;
 using FivePD.Server.Interfaces;
 using FivePD.Server.Interfaces.Lifecycle;
 using FivePD.Server.Interfaces.TrafficStopInterfaces;
@@ -27,13 +28,13 @@ public class InteractionService : IInteractionService, IInternalInteractionServi
     private readonly IPedBehaviorService _pedBehaviorService;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="InteractionService"/> class.
+    /// Initializes a new instance of the <see cref="InteractionService" /> class.
     /// </summary>
-    /// <param name="pedStorageService">The <see cref="IPedService"/> to use.</param>
-    /// <param name="vehicleStorageService">The <see cref="IVehicleStorageService"/> to use.</param>
-    /// <param name="eventHandlerDictionary">The <see cref="EventHandlerDictionary"/> to use.</param>
-    /// <param name="cfxService">The <see cref="ICfxService"/> to use.</param>
-    /// <param name="trafficStopService">The <see cref="ITrafficStopService"/> to use.</param>
+    /// <param name="pedStorageService">The <see cref="IPedService" /> to use.</param>
+    /// <param name="vehicleStorageService">The <see cref="IVehicleStorageService" /> to use.</param>
+    /// <param name="eventHandlerDictionary">The <see cref="EventHandlerDictionary" /> to use.</param>
+    /// <param name="cfxService">The <see cref="ICfxService" /> to use.</param>
+    /// <param name="trafficStopService">The <see cref="ITrafficStopService" /> to use.</param>
     /// <param name="pedBehaviorService"></param>
     public InteractionService(
         IPedStorageService pedStorageService,
@@ -63,20 +64,18 @@ public class InteractionService : IInteractionService, IInternalInteractionServi
     private void OnPedAlerted([FromSource] Player player, int pedNetworkId)
     {
         var ped = this._pedStorageService.TryGetPed(pedNetworkId);
-        if (ped is null)
+        if (ped is null || ped.Stopped.Value || ped.GetUnderlyingPed is null)
         {
             return;
         }
 
-        if (ped.Stopped.Value)
-        {
-            return;
-        }
-
+        this._pedBehaviorService.StopBehavior(ped.NetworkId);
         ped.Stopped.Value = true;
+        ped.Movement.Value = FivePD.Common.Enums.FPedMovement.None;
+        ped.Properties.SetAlwaysKeepTask(true);
+        ped.Properties.SetBlockPermanentEvents(true);
+        ped.ChangeState(new FPedStandStillState(ped));
 
-        var fPlayer = FPlayer.FromPlayer(player);
-        _pedBehaviorService.StartBehavior(fPlayer, ped);
         Debug.WriteLine($"Player with net ID of {player.Character.NetworkId} alerted ped with net ID of {ped.NetworkId}.");
     }
 
@@ -122,7 +121,12 @@ public class InteractionService : IInteractionService, IInternalInteractionServi
             this._trafficStopService.GenerateTrafficStop(fPlayer.Unit, fVehicle);
         }
 
-        _pedBehaviorService.StartBehavior(fPlayer, driverPed);
+        this._pedBehaviorService.StopBehavior(driverPed.NetworkId);
+        driverPed.Stopped.Value = true;
+        driverPed.Movement.Value = FivePD.Common.Enums.FPedMovement.None;
+        driverPed.Properties.SetAlwaysKeepTask(true);
+        driverPed.Properties.SetBlockPermanentEvents(true);
+        driverPed.ChangeState(new FPedDriveVehiclePullOverState(driverPed, fVehicle));
 
         Debug.WriteLine($"Player with net ID of {player.Character.NetworkId} alerted vehicle with net ID of {request.VehicleNetworkId}");
     }
