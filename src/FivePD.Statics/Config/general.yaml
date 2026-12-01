@@ -1,5 +1,5 @@
 Database:
-  Type: mysql # mysql or mariadb or sqlite
+  Type: sqlite # sqlite is self-contained; no MySQL/MariaDB server required
   Name: fivepd # when using sqlite it will be used as the file name
   Address: 127.0.0.1
   Port: 3307
