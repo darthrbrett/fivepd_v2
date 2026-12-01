@@ -23,6 +23,14 @@ internal interface IPedService
     public System.Threading.Tasks.Task ToggleCuffsAsync(Ped ped);
 
     /// <summary>
+    /// Starts or stops escorting a handcuffed pedestrian.
+    /// </summary>
+    /// <param name="ped">The handcuffed pedestrian to escort.</param>
+    /// <param name="escorting">Whether the pedestrian should follow the officer.</param>
+    /// <returns>A task representing the network-control and escort operation.</returns>
+    public System.Threading.Tasks.Task SetEscortAsync(Ped ped, bool escorting);
+
+    /// <summary>
     /// Generates a ped's <see cref="CommonFPed"/> object.
     /// </summary>
     /// <param name="ped">The ped that's data need to be generated and stored on the server.</param>
