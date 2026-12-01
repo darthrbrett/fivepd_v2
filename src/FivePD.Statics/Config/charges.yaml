@@ -68,9 +68,9 @@
   JailTimeMinutes: 50
   Enabled: true
 - Id: 10
-  Code: "Iowa Code §711.3A"
-  Name: "Robbery in the Third Degree"
-  Category: "Class D Felony"
+  Code: "Iowa Code §714.2(1)"
+  Name: "Theft in the First Degree"
+  Category: "Class C Felony"
   Fine: 3000
   JailTimeMinutes: 40
   Enabled: true
@@ -82,14 +82,14 @@
   JailTimeMinutes: 60
   Enabled: true
 - Id: 12
-  Code: "Iowa Code §713.4"
+  Code: "Iowa Code §713.5"
   Name: "Burglary in the Second Degree"
   Category: "Class C Felony"
   Fine: 4000
   JailTimeMinutes: 50
   Enabled: true
 - Id: 13
-  Code: "Iowa Code §713.5"
+  Code: "Iowa Code §713.6A"
   Name: "Burglary in the Third Degree"
   Category: "Class D Felony"
   Fine: 3000
@@ -111,8 +111,8 @@
   Enabled: true
 - Id: 16
   Code: "Iowa Code §707.4"
-  Name: "Manslaughter"
-  Category: "Class C or D Felony - Depends on Offense"
+  Name: "Voluntary Manslaughter"
+  Category: "Class C Felony"
   Fine: 7000
   JailTimeMinutes: 90
   Enabled: true
@@ -142,5 +142,160 @@
   Name: "Possession of a Controlled Substance"
   Category: "Generally Serious Misdemeanor - Prior Offenses May Enhance"
   Fine: 1000
+  JailTimeMinutes: 25
+  Enabled: true
+
+- Id: 21
+  Code: "Iowa Code §714.2(2)"
+  Name: "Theft in the Second Degree"
+  Category: "Class D Felony"
+  Fine: 3500
+  JailTimeMinutes: 40
+  Enabled: true
+- Id: 22
+  Code: "Iowa Code §714.2(3)"
+  Name: "Theft in the Third Degree"
+  Category: "Aggravated Misdemeanor"
+  Fine: 1200
+  JailTimeMinutes: 25
+  Enabled: true
+- Id: 23
+  Code: "Iowa Code §714.2(4)"
+  Name: "Theft in the Fourth Degree"
+  Category: "Serious Misdemeanor"
+  Fine: 700
+  JailTimeMinutes: 15
+  Enabled: true
+- Id: 24
+  Code: "Iowa Code §714.2(5)"
+  Name: "Theft in the Fifth Degree"
+  Category: "Simple Misdemeanor"
+  Fine: 300
+  JailTimeMinutes: 5
+  Enabled: true
+- Id: 25
+  Code: "Iowa Code §713.6A"
+  Name: "Burglary in the Third Degree"
+  Category: "Class D Felony"
+  Fine: 3000
+  JailTimeMinutes: 35
+  Enabled: true
+- Id: 26
+  Code: "Iowa Code §710.2"
+  Name: "Kidnapping in the First Degree"
+  Category: "Class A Felony"
+  Fine: 10000
+  JailTimeMinutes: 120
+  Enabled: true
+- Id: 27
+  Code: "Iowa Code §710.3"
+  Name: "Kidnapping in the Second Degree"
+  Category: "Class B Felony"
+  Fine: 8000
+  JailTimeMinutes: 90
+  Enabled: true
+- Id: 28
+  Code: "Iowa Code §710.4"
+  Name: "Kidnapping in the Third Degree"
+  Category: "Class C Felony"
+  Fine: 6000
+  JailTimeMinutes: 70
+  Enabled: true
+- Id: 29
+  Code: "Iowa Code §712.2"
+  Name: "Arson in the First Degree"
+  Category: "Class B Felony"
+  Fine: 8000
+  JailTimeMinutes: 90
+  Enabled: true
+- Id: 30
+  Code: "Iowa Code §712.3"
+  Name: "Arson in the Second Degree"
+  Category: "Class C Felony"
+  Fine: 6000
+  JailTimeMinutes: 70
+  Enabled: true
+- Id: 31
+  Code: "Iowa Code §712.4"
+  Name: "Arson in the Third Degree"
+  Category: "Aggravated Misdemeanor"
+  Fine: 1500
+  JailTimeMinutes: 30
+  Enabled: true
+- Id: 32
+  Code: "Iowa Code §716.3"
+  Name: "Criminal Mischief in the First Degree"
+  Category: "Class C Felony"
+  Fine: 5000
+  JailTimeMinutes: 60
+  Enabled: true
+- Id: 33
+  Code: "Iowa Code §716.4"
+  Name: "Criminal Mischief in the Second Degree"
+  Category: "Class D Felony"
+  Fine: 3500
+  JailTimeMinutes: 40
+  Enabled: true
+- Id: 34
+  Code: "Iowa Code §716.5"
+  Name: "Criminal Mischief in the Third Degree"
+  Category: "Aggravated Misdemeanor"
+  Fine: 1500
+  JailTimeMinutes: 25
+  Enabled: true
+- Id: 35
+  Code: "Iowa Code §716.6(1)(b)"
+  Name: "Criminal Mischief in the Fourth Degree"
+  Category: "Serious Misdemeanor"
+  Fine: 700
+  JailTimeMinutes: 15
+  Enabled: true
+- Id: 36
+  Code: "Iowa Code §716.6(2)"
+  Name: "Criminal Mischief in the Fifth Degree"
+  Category: "Simple Misdemeanor"
+  Fine: 300
+  JailTimeMinutes: 5
+  Enabled: true
+- Id: 37
+  Code: "Iowa Code §708.2A"
+  Name: "Domestic Abuse Assault"
+  Category: "Simple, Serious, Aggravated Misdemeanor or Felony - Depends on Circumstances and Priors"
+  Fine: 1000
+  JailTimeMinutes: 25
+  Enabled: true
+- Id: 38
+  Code: "Iowa Code §710.7"
+  Name: "False Imprisonment"
+  Category: "Serious Misdemeanor"
+  Fine: 900
+  JailTimeMinutes: 20
+  Enabled: true
+- Id: 39
+  Code: "Iowa Code §726.6"
+  Name: "Child Endangerment"
+  Category: "Aggravated Misdemeanor or Felony - Depends on Circumstances"
+  Fine: 2500
+  JailTimeMinutes: 45
+  Enabled: true
+- Id: 40
+  Code: "Iowa Code §707.5"
+  Name: "Involuntary Manslaughter"
+  Category: "Aggravated Misdemeanor or Class D Felony - Depends on Circumstances"
+  Fine: 5000
+  JailTimeMinutes: 60
+  Enabled: true
+- Id: 41
+  Code: "Iowa Code §712.5"
+  Name: "Reckless Use of Fire, Explosives, or Destructive Devices"
+  Category: "Serious Misdemeanor"
+  Fine: 800
+  JailTimeMinutes: 20
+  Enabled: true
+- Id: 42
+  Code: "Iowa Code §713.7"
+  Name: "Possession of Burglar's Tools"
+  Category: "Aggravated Misdemeanor"
+  Fine: 1200
   JailTimeMinutes: 25
   Enabled: true
