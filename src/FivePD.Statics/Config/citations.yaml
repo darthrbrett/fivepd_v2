@@ -1,7 +1,7 @@
 # Iowa traffic citation catalog - July 2026 Compendium of Scheduled Violations
 # and Scheduled Fines. Fine is the scheduled base fine only.
-# Iowa's 15% crime-services surcharge and $55 scheduled-violation court cost
-# are NOT included in Fine and are NOT currently calculated by FivePD.
+# SurchargePercent and CourtCost are used by the MDT to calculate itemized totals.
+# Court cost is applied once per ticket, not once per selected violation.
 # Work-zone, school-bus, accident, repeat-offense, and court-appearance rules
 # can change the applicable penalty; consult the Compendium and Iowa Code.
 - Id: 101
