@@ -20,6 +20,12 @@ public class OffenseConfig
     /// <summary>Gets or sets the default fine amount.</summary>
     public int Fine { get; set; }
 
+    /// <summary>Gets or sets the scheduled-fine surcharge percentage (citations only).</summary>
+    public int SurchargePercent { get; set; } = 15;
+
+    /// <summary>Gets or sets the scheduled-violation court cost (citations only).</summary>
+    public int CourtCost { get; set; } = 55;
+
     /// <summary>Gets or sets the suggested jail term in minutes.</summary>
     public int JailTimeMinutes { get; set; }
 
