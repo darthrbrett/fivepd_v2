@@ -88,6 +88,46 @@ internal class PedService : IPedService, IOnInit
         return fPed;
     }
 
+    /// <inheritdoc />
+    public async Task ToggleCuffsAsync(Ped ped)
+    {
+        if (ped is null || ped.IsDead || ped.IsPlayer)
+        {
+            return;
+        }
+
+        const string animationDictionary = "mp_arrest_paired";
+        Cfx.API.RequestAnimDict(animationDictionary);
+        while (!Cfx.API.HasAnimDictLoaded(animationDictionary))
+        {
+            await BaseScript.Delay(10);
+        }
+
+        if (ped.IsCuffed)
+        {
+            Game.PlayerPed.Task.PlayAnimation(animationDictionary, "cop_p2_back_left", 8f, -8f, 2500, AnimationFlags.UpperBodyOnly, 0f);
+            ped.Task.PlayAnimation(animationDictionary, "crook_p2_back_left", 8f, -8f, 2500, AnimationFlags.UpperBodyOnly, 0f);
+            await BaseScript.Delay(1800);
+
+            Cfx.API.SetEnableHandcuffs(ped.Handle, false);
+            Cfx.API.SetPedCanPlayGestureAnims(ped.Handle, true);
+            Cfx.API.SetBlockingOfNonTemporaryEvents(ped.Handle, false);
+            Cfx.API.ClearPedTasks(ped.Handle);
+            return;
+        }
+
+        Game.PlayerPed.Task.PlayAnimation(animationDictionary, "cop_p2_back_left", 8f, -8f, 3000, AnimationFlags.UpperBodyOnly, 0f);
+        ped.Task.PlayAnimation(animationDictionary, "crook_p2_back_left", 8f, -8f, 3000, AnimationFlags.UpperBodyOnly, 0f);
+        await BaseScript.Delay(2600);
+
+        Cfx.API.SetEnableHandcuffs(ped.Handle, true);
+        Cfx.API.SetPedCanPlayGestureAnims(ped.Handle, false);
+        Cfx.API.SetBlockingOfNonTemporaryEvents(ped.Handle, true);
+        Cfx.API.SetPedFleeAttributes(ped.Handle, 0, false);
+        Cfx.API.ClearPedTasks(ped.Handle);
+        Cfx.API.TaskStandStill(ped.Handle, -1);
+    }
+
     private async void GetPedProperty(string eventCallbackId, int networkId, string property)
     {
         var ped = await this.FindPedAsync(networkId);
