@@ -33,7 +33,7 @@ describe('CitizenDatabaseIdComponent', () => {
 
   it('calculates the Iowa base fine, surcharge, court cost, and total', () => {
     const variableDataService = (component as any)['_variableDataService'];
-    spyOn(variableDataService, 'getSetAttributes').and.returnValue([
+    jest.spyOn(variableDataService, 'getSetAttributes').mockReturnValue([
       {
         Id: 1,
         Name: 'CitationIds',
