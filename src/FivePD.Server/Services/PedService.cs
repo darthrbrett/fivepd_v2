@@ -107,7 +107,7 @@ public class PedService : IPedService, IOnInit, IOnDestroy
             !this._pedStorageService.InternalPeds.TryGetValue(networkId, out var fPed) ||
             fPed.PedDataId <= 0 ||
             fPed.GetUnderlyingPed is not Ped ped ||
-            World.GetDistance(ped.Position, player.Character.Position) > 3f)
+            Cfx.API.GetDistanceBetweenCoords(ped.Position.X, ped.Position.Y, ped.Position.Z, player.Character.Position.X, player.Character.Position.Y, player.Character.Position.Z, true) > 3f)
         {
             player?.TriggerEvent(Events.Ped.IdentityResult, JsonConvert.SerializeObject(new { Success = false }));
             return;
