@@ -33,6 +33,22 @@ public class PedTicketService : VariableDataBaseService<PedTicketSet>
             new CoreAttributes.PedHistoryId(new CoreAttributes.Options { Required = true }),
             new()
             {
+                Name = "ViolationDate",
+                Label = "Date of violation",
+                DataType = VariableDataType.Date,
+                Required = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "ViolationTime",
+                Label = "Time of violation",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
                 Name = "CitationIds",
                 Label = "Citations",
                 DataType = VariableDataType.IntegerList,
@@ -55,9 +71,31 @@ public class PedTicketService : VariableDataBaseService<PedTicketSet>
             new()
             {
                 Name = "Location",
-                Label = "Location",
+                Label = "Violation location",
                 DataType = VariableDataType.LongString,
                 Required = true,
+            },
+            new()
+            {
+                Name = "VehicleDescription",
+                Label = "Vehicle description",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+            },
+            new()
+            {
+                Name = "LicensePlate",
+                Label = "License plate",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "OfficerNotes",
+                Label = "Officer notes / observed violation",
+                DataType = VariableDataType.LongString,
+                Required = false,
             },
             new()
             {
