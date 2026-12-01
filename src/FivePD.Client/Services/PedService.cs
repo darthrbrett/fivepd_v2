@@ -91,7 +91,22 @@ internal class PedService : IPedService, IOnInit
     /// <inheritdoc />
     public async Task ToggleCuffsAsync(Ped ped)
     {
-        if (ped is null || ped.IsDead || ped.IsPlayer)
+        if (ped is null || !ped.Exists() || ped.IsDead || ped.IsPlayer ||
+            !Cfx.API.NetworkGetEntityIsNetworked(ped.Handle))
+        {
+            return;
+        }
+
+        // The pedestrian is networked, so take control before issuing tasks or changing
+        // handcuff state. Without network control these natives can appear to do nothing.
+        Cfx.API.NetworkRequestControlOfEntity(ped.Handle);
+        for (var attempt = 0; attempt < 40 && !Cfx.API.NetworkHasControlOfEntity(ped.Handle); attempt++)
+        {
+            await BaseScript.Delay(50);
+            Cfx.API.NetworkRequestControlOfEntity(ped.Handle);
+        }
+
+        if (!Cfx.API.NetworkHasControlOfEntity(ped.Handle))
         {
             return;
         }
@@ -126,6 +141,7 @@ internal class PedService : IPedService, IOnInit
         Cfx.API.SetPedFleeAttributes(ped.Handle, 0, false);
         Cfx.API.ClearPedTasks(ped.Handle);
         Cfx.API.TaskStandStill(ped.Handle, -1);
+        Cfx.API.SetPedKeepTask(ped.Handle, true);
     }
 
     private async void GetPedProperty(string eventCallbackId, int networkId, string property)
