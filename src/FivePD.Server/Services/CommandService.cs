@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FivePD.Common.Enums;
 using FivePD.Server.Attributes;
 using FivePD.Server.EntityWrappers;
 using FivePD.Server.Interfaces;
@@ -22,6 +23,8 @@ public class CommandService : ICommandService
     {
         Cfx.API.RegisterCommand("fivepd", new Action<int, List<object>, string>(this.OnCommand), false);
         Cfx.API.RegisterCommand("fpdhelp", new Action<int, List<object>, string>(this.OnHelpCommand), false);
+        Cfx.API.RegisterCommand("fpdonduty", new Action<int, List<object>, string>(this.OnDutyCommand), false);
+        Cfx.API.RegisterCommand("fpdoffduty", new Action<int, List<object>, string>(this.OffDutyCommand), false);
     }
 
     /// <inheritdoc />
@@ -76,6 +79,46 @@ public class CommandService : ICommandService
                 });
             }
         }
+    }
+
+    private void OnDutyCommand(int source, List<object> args, string rawCommand)
+    {
+        this.SetDutyStatus(source, FDutyStatus.OnDuty);
+    }
+
+    private void OffDutyCommand(int source, List<object> args, string rawCommand)
+    {
+        this.SetDutyStatus(source, FDutyStatus.OffDuty);
+    }
+
+    private void SetDutyStatus(int source, FDutyStatus status)
+    {
+        if (source <= 0)
+        {
+            return;
+        }
+
+        var player = FPlayer.FromNetId(source);
+        var underlyingPlayer = player.GetUnderlyingPlayer();
+        if (player.Department() is null)
+        {
+            underlyingPlayer.TriggerEvent("chat:addMessage", new
+            {
+                color = new[] { 255, 80, 80 },
+                args = new[] { "FivePD", "Join a department before changing your duty status." },
+            });
+            return;
+        }
+
+        player.DutyStatus.Value = status;
+        var message = status == FDutyStatus.OnDuty
+            ? "You are now on duty (10-8)."
+            : "You are now off duty (10-7).";
+        underlyingPlayer.TriggerEvent("chat:addMessage", new
+        {
+            color = new[] { 0, 150, 255 },
+            args = new[] { "FivePD", message },
+        });
     }
 
     private void OnCommand(int source, List<object> args, string rawCommand)
