@@ -75,6 +75,7 @@ public class PedService : IPedService, IOnInit, IOnDestroy
     void IOnInit.OnInit()
     {
         this._eventHandlerDictionary[Events.Ped.Generate] += new Action<string>(this.GeneratePed);
+        this._eventHandlerDictionary[Events.Ped.GetIdentity] += new Action<Player, int>(this.GetPedIdentity);
         this._checkPedsId = this._tickQueueService.EnqueueInterval(this.CheckPeds, 1000);
     }
 
@@ -99,6 +100,37 @@ public class PedService : IPedService, IOnInit, IOnDestroy
     }
 
 #pragma warning disable
+
+    private void GetPedIdentity([FromSource] Player player, int networkId)
+    {
+        if (player?.Character is null || !this._pedStorageService.InternalPeds.TryGetValue(networkId, out var fPed) ||
+            fPed.PedDataId <= 0 || fPed.GetUnderlyingPed is not Ped ped ||
+            !ped.IsInRangeOf(player.Character.Position, 3f))
+        {
+            player?.TriggerEvent(Events.Ped.IdentityResult, JsonConvert.SerializeObject(new { Success = false }));
+            return;
+        }
+
+        var pedData = this._pedDataRepository.FindByIdWithDynamicRelated(
+            fPed.PedDataId,
+            new PedDataRepository.PedDataLoadOptions { IncludeLicenses = true });
+        if (pedData is null)
+        {
+            player.TriggerEvent(Events.Ped.IdentityResult, JsonConvert.SerializeObject(new { Success = false }));
+            return;
+        }
+
+        player.TriggerEvent(Events.Ped.IdentityResult, JsonConvert.SerializeObject(new
+        {
+            Success = true,
+            Firstname = pedData.Firstname,
+            Lastname = pedData.Lastname,
+            Birthdate = pedData.Birthdate.ToString("MM/dd/yyyy"),
+            Gender = pedData.Gender.ToString(),
+            IdNumber = $"FPD-{pedData.Id:D6}",
+            Warrants = pedData.Warrants ?? new System.Collections.Generic.List<string>(),
+        }));
+    }
 
     private void GeneratePed(string serializedFPedBuilder)
     {
