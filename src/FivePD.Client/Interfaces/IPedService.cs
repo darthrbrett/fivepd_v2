@@ -16,6 +16,13 @@ internal interface IPedService
     public void PedLeaveVehicleWithHandsUp(Ped ped);
 
     /// <summary>
+    /// Applies or removes handcuffs on a pedestrian.
+    /// </summary>
+    /// <param name="ped">The pedestrian to restrain or release.</param>
+    /// <returns>A task representing the animation and cuff operation.</returns>
+    public System.Threading.Tasks.Task ToggleCuffsAsync(Ped ped);
+
+    /// <summary>
     /// Generates a ped's <see cref="CommonFPed"/> object.
     /// </summary>
     /// <param name="ped">The ped that's data need to be generated and stored on the server.</param>
