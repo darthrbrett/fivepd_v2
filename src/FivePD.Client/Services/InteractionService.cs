@@ -254,16 +254,10 @@ internal class InteractionService : IInteractionService, IOnInit
             return;
         }
 
-        var fPed = this._pedService.GeneratePed(ped);
-        if (fPed is null || (!fPed.Stopped.Value && !ped.IsCuffed))
-        {
-            this._gameNotificationService.Notify(new GameNotificationOptions
-            {
-                Title = "Identification",
-                Message = "The pedestrian must be stopped before you can request ID.",
-            });
-            return;
-        }
+        // Do not gate identification on the replicated Stopped flag. That state is
+        // server-owned and may not have replicated to this client when the officer
+        // presses H. The interaction is already constrained by proximity and ped type.
+        this._pedService.GeneratePed(ped);
 
         BaseScript.TriggerServerEvent(Events.Ped.GetIdentity, ped.NetworkId);
         this._gameNotificationService.Notify(new GameNotificationOptions
@@ -317,21 +311,10 @@ internal class InteractionService : IInteractionService, IOnInit
             return;
         }
 
-        var fPed = this._pedService.GeneratePed(ped);
-        if (fPed is null)
-        {
-            return;
-        }
-
-        if (!ped.IsCuffed && !fPed.Stopped.Value)
-        {
-            this._gameNotificationService.Notify(new GameNotificationOptions
-            {
-                Title = "FivePD",
-                Message = "Stop the pedestrian before attempting to handcuff them.",
-            });
-            return;
-        }
+        // Stopped is a server-owned state and is not guaranteed to be replicated
+        // before this client interaction runs. Generate/resolve the ped, then let
+        // the cuff service request network control and apply the restraint.
+        this._pedService.GeneratePed(ped);
 
         _ = this._pedService.ToggleCuffsAsync(ped);
         this._gameNotificationService.Notify(new GameNotificationOptions
