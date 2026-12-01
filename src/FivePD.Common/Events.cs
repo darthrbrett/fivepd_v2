@@ -84,6 +84,10 @@ internal readonly record struct Events
         public const string WeaponCollectionWithReturn = "fivepd:ped:weaponCollectionWithReturn";
 
         public const string OnAlerted = "fivepd:ped:onAlerted";
+
+        public const string GetIdentity = "fivepd:ped:getIdentity";
+
+        public const string IdentityResult = "fivepd:ped:identityResult";
     }
 
     public readonly record struct Vehicle
