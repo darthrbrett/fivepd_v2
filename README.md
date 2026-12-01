@@ -1,74 +1,88 @@
-# FivePD v2.0
+# FivePD V2
 
-> Development has officially ceased.
-> This repository is maintained as an archive. The code is provided "as-is" for the community to fork and maintain independently. No further updates, support, or bug fixes will be provided.
+FivePD V2 is a community-maintained FiveM police roleplay resource. This repository contains the source code and community release packages.
 
-> The commit history has been rewritten to remove sensitive data and standardize authorship.
+> **Current release:** [FivePD v2.0.4 Community](https://github.com/darthrbrett/fivepd_v2/releases/tag/v2.0.4-community)  
+> Community builds are prereleases. Test on a development server and back up your resource and database before updating.
 
 ## Downloads
 
-### v2.0
-[https://drive.proton.me/urls/P75XQ2P3Q4#X6KjEU8HuXx0](https://drive.proton.me/urls/P75XQ2P3Q4#X6KjEU8HuXx0)
+- **[Download the latest community release](https://github.com/darthrbrett/fivepd_v2/releases/latest)**
+- [All releases and previous versions](https://github.com/darthrbrett/fivepd_v2/releases)
+- [Development branch](https://github.com/darthrbrett/fivepd_v2/tree/development/v2-stabilization)
+- [Build and test status](https://github.com/darthrbrett/fivepd_v2/actions)
 
-### v1.5.2
-[https://drive.proton.me/urls/FGQEJD9BFG#XsI50bN7KAbx](https://drive.proton.me/urls/GQEJD9BFG#XsI50bN7KAbx)
+## Installing or updating
 
-### v1.5.2 Compatlayer fix
-[https://drive.proton.me/urls/QTAY4PTD2G#VrfUSzKLgyoK](https://drive.proton.me/urls/QTAY4PTD2G#VrfUSzKLgyoK)
+1. Stop your FiveM server.
+2. Back up your existing `fivepd` resource folder and database.
+3. Download the ZIP from the release page and extract it.
+4. Place the packaged `fivepd` resource in your server's resources directory. Keep the resource folder name consistent with your server configuration.
+5. Review the extracted `Config/general.yaml` and make sure the database settings match your MySQL or MariaDB server.
+6. Add or confirm `ensure fivepd` in your server configuration.
+7. Start the server and review the console for FivePD startup or database errors.
+8. Open the MDT in game, check that departments load, join your department, and use the dispatch/status menu's **10-8 (In service)** option to go on duty.
 
-## Development
+Do not overwrite your database when installing an update. Keep a backup of your configuration and merge any local customizations into the new release configuration as needed.
 
-1. Navigate to the `/src/FivePD.Nui/` project/folder and execute `npm install` if the commands fails, do `npm install --force` instead
-1. [Download](https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/) and extract the latest recommended build of FXServer into the `/dev/FXServer/` directory
-1. Change the build configuration to `Debug` via Main Menu > Build > Change Solution Configuration
-1. Setup a database of your choosing, either by installing MySQL Community Server or MariaDB to your local PC, or by using one of the Docker configurations metioned in the "Databases" section
-1. Make sure the value of `ui_page` is `http://localhost:4200` in your `fxmanifest.lua`
-1. Run the `Start everything` configuration, or alternatively the `Start FXServer`, `Start NUI development server` and `Start static audio server` configurations
+## First-time setup
 
-Building the solution will automatically copy all files recursively from the `FivePD.Statics` folder to the resource
-folder and restart the resource.
+- FivePD requires a working database. The default configuration is in `Config/general.yaml`.
+- Configure the database type, host/address, port, database name, username, and password to match the database service you actually run.
+- Ensure the database service is running before starting FivePD.
+- On first startup, FivePD initializes its database infrastructure and seeds the default department when needed.
+- Once in game, open the MDT, select a department, and join it. Use the dispatch/status menu to set yourself 10-8.
 
-### Databases
+### Database configuration
 
-If you choose to run a database locally, you will need to download [MySQL Community Server](https://dev.mysql.com/downloads/mysql/) or [MariaDB](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.2&os=windows&cpu=x86_64&pkg=msi&mirror=heanet-ltd). Be sure to configure your database options correctly in the `general.yaml` file.
+The shipped `general.yaml` currently uses these defaults:
 
-Alternatively, you can -- and should -- use one of the included Docker configurations. In order to do so, download [Docker Desktop](https://www.docker.com/products/docker-desktop/) and choose either "Run MySQL" or "Run MariaDB" in the run configuration dropdown.
+```yaml
+Database:
+  Type: mysql
+  Name: fivepd
+  Address: 127.0.0.1
+  Port: 3307
+  User: root
+  Password: root
+```
 
-- Host: localhost
-- Username: root
-- Password root
-- Port: 3306 (MySQL) 3307 (MariaDB)
+These are example defaults, not universal credentials. Change them to match your MySQL or MariaDB installation. Do not expose a database port publicly, and use a secure password for any live server.
 
-### Database Infrastructure
+## In-game help
 
-The project uses **Dapper** as the micro-ORM for database interactions. Custom SQL queries are constructed using the internal `SqlBuilder` (see `src/FivePD.Server/Database/Sql/SqlBuilder.cs`).
+Use `/fpdhelp` in game to display the available FivePD commands. Some administrative commands require the appropriate permissions.
 
-Database schema migrations are handled via a custom implementation. To manage table structures, we use `TableBuilder`. An example of the current schema definition can be found in `src/FivePD.Server/Database/Migrations/Initial20251228.cs`.
+## Current development focus
+
+The stabilization branch is focused on reliable startup, database setup, department selection and duty flow, MDT usability, localization, and lean release packaging.
+
+Planned work includes an AI dispatcher and interactive radio system. These are roadmap items and are **not** included as completed features in v2.0.4.
+
+## Building from source
+
+The repository includes the .NET server/client projects and the FivePD NUI project.
+
+1. Install the .NET SDK required by the solution and Node.js/npm.
+2. Restore and build the .NET solution.
+3. From `src/FivePD.Nui/`, install dependencies with `npm install`.
+4. Run the NUI tests and production build using the scripts defined in that project's `package.json`.
+5. Use the repository's GitHub Actions workflow as the reference for the supported CI build, tests, packaging, and release process.
+
+The GitHub Actions workflow on `development/v2-stabilization` builds and tests the projects, builds the production NUI, assembles the resource ZIP, and verifies the package before publishing a community prerelease.
 
 ## Localization
 
-Make sure that all keys end with one of the following words, so we can extend them in the future if needed. There are
-some sentences where this doesn't make sense, for example *UI.LABEL.CITIZEN_DATABASE* or *UI.LABEL.DIRECTION.NEXT*. In
-these cases we don't want to have more options other than the basic form, so we can omit the endings listed below.
+Localization source files are maintained under `src/FivePD.Localization`; generated runtime localization files are included in the resource package under `Localizations`. Follow the existing key naming conventions and run the localization build before packaging changes.
 
-```
-SINGULAR, PLURAL, TITLE, DESCRIPTION, HELP_LABEL
-```
+## Contributing and reporting problems
 
-### Updating
+Please include the following when reporting a problem:
 
-1. Edit the `FivePD.Localization/Localization/en-US.json` file
-1. Run the `Build localization` configuration
+- FivePD release or commit being tested.
+- FiveM server artifact/build and framework details, if relevant.
+- Relevant FivePD server console output.
+- Steps to reproduce the issue and what you expected to happen.
+- Whether the issue also occurs with a clean configuration.
 
-It'll output the files to `FivePD.Statics/Localizations`.
-In case you need the new localization file to be loaded on the server just build the solution again.
-
-## Production
-
-1. Select the Release solution configuration
-1. Build the solution. Will output to `build-public`
-1. Run the `Build localization` configuration to generate the optimized localization file. Will output
-   to `FivePD.Statics/Localizations`.
-1. Run `npm run build` in the `FivePD.Nui` project. Will output to `FivePD.Nui/dist`
-1. Copy all files from `FivePD.Nui/dist/browser` to `build-public/Libraries/FivePD.Nui`
-1. In the `fxmanifest.lua` change the `ui_page` value to `Libraries/FivePD.Nui/index.html`
+Back up your server and test changes on a development server before using them in production.
