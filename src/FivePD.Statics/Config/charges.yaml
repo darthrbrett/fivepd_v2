@@ -21,7 +21,7 @@
 - Id: 3
   Code: "Iowa Code §719.1"
   Name: "Interference with Official Acts"
-  Category: "Simple Misdemeanor"
+  Category: "Generally Simple Misdemeanor - Enhancements May Apply"
   Fine: 400
   JailTimeMinutes: 10
   Enabled: true
