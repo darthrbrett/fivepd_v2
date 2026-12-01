@@ -167,6 +167,9 @@ public class PedBehaviorService : IPedBehaviorService
             await Task.Delay(thinkTime);
         }
 
-        this.StopBehavior(ped);
+        if (this._peds.ContainsKey(ped.NetworkId))
+        {
+            this.StopBehavior(ped);
+        }
     }
 }
