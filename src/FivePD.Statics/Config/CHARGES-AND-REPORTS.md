@@ -27,7 +27,7 @@ The total is calculated when the ticket is submitted and stored with the ticket.
 Important compendium rules that officers and server owners should account for:
 
 - Scheduled violations generally add a 15% crime-services surcharge and $55 scheduled-violation court cost to the base fine. Parking ordinance citations have a separate cost calculation and are not included in the current catalog.
-- Speeding over 20 MPH has a variable additional amount: the schedule is $140 at 21 MPH over and adds $5 for each additional MPH over 20. The current catalog's 21+ entry is a starting amount; officers must adjust for the exact speed or use the applicable individual schedule row.
+- Speeding from 21 through 50 MPH over is represented by individual catalog entries at the exact scheduled amount ($140 at 21 over, increasing by $5 for each additional MPH). Speeds above 50 MPH are not represented as payable entries in this catalog and should be handled using the current compendium and court-appearance rules.
 - Moving violations in road work zones can have doubled fines; speeding has its own road-work-zone schedule.
 - Some circumstances require a court appearance rather than a payable scheduled citation, including certain death, serious-injury, accident, immediate-threat, and other statutory situations.
 - Some offenses listed in the compendium are non-scheduled and require court handling; they should not be treated as ordinary pay-by-mail citations.
@@ -36,7 +36,7 @@ Do not infer that a listed base fine is the full amount due. Consult the current
 
 ## Customization
 
-Each entry has a stable numeric `Id`, a `Code`, a display `Name`, a `Category`, a default `Fine`, a suggested `JailTimeMinutes`, and an `Enabled` flag. Set `Enabled: false` to remove an entry from the selector. Keep IDs unique within and across the two catalogs.
+Each entry has a stable numeric `Id`, a `Code`, a display `Name`, a `Category`, a default `Fine`, a suggested `JailTimeMinutes`, and an `Enabled` flag. Citation entries also support `SurchargePercent` and `CourtCost` (defaults: 15 and 55). Set `Enabled: false` to remove an entry from the selector. Keep IDs unique within and across the two catalogs.
 
 ## Arrest reports
 
