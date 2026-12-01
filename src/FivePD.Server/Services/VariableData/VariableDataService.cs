@@ -165,6 +165,23 @@ public class VariableDataService : IVariableDataService, IInternalVariableDataSe
                     this._variableDataValueRepository.Add(value);
                 }
             }
+
+            // Keep the built-in ticket citation options in sync with the current YAML catalog.
+            // Existing FivePD servers already have this attribute, so the normal registration
+            // path (which only creates missing attributes) would otherwise leave stale labels.
+            if (assemblyName == "FivePD" && setIdAttr.Id == "fivepd_ped_ticket")
+            {
+                var configuredCitations = attributes.FirstOrDefault(attr => attr.Name == "CitationIds");
+                var existingCitations = set.Attributes.FirstOrDefault(attr => attr.Name == "CitationIds");
+                if (configuredCitations is not null && existingCitations is not null && existingCitations.AddonId == "FivePD")
+                {
+                    this._variableDataAttributeRepository.Update(existingCitations, x =>
+                    {
+                        x.Label = configuredCitations.Label;
+                        x.Options = configuredCitations.Options;
+                    });
+                }
+            }
         }
         else
         {
