@@ -267,7 +267,7 @@ internal class InteractionService : IInteractionService, IOnInit
     private void ShowPedIdentity(string serializedIdentity)
     {
         var identity = JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(serializedIdentity);
-        if (identity is null || identity["Success"]?.Value<bool>() != true)
+        if (identity is null || (bool?)identity["Success"] != true)
         {
             this._gameNotificationService.Notify(new GameNotificationOptions
             {
@@ -278,10 +278,10 @@ internal class InteractionService : IInteractionService, IOnInit
             return;
         }
 
-        var name = $"{identity["Firstname"]?.Value<string>()} {identity["Lastname"]?.Value<string>()}".Trim();
-        var birthdate = identity["Birthdate"]?.Value<string>() ?? "Unknown";
-        var gender = identity["Gender"]?.Value<string>() ?? "Unknown";
-        var idNumber = identity["IdNumber"]?.Value<string>() ?? "Unknown";
+        var name = $"{(string)identity["Firstname"]} {(string)identity["Lastname"]}".Trim();
+        var birthdate = (string)identity["Birthdate"] ?? "Unknown";
+        var gender = (string)identity["Gender"] ?? "Unknown";
+        var idNumber = (string)identity["IdNumber"] ?? "Unknown";
         var warrants = identity["Warrants"]?.ToObject<List<string>>() ?? new List<string>();
         var warrantText = warrants.Count == 0 ? "No active warrants" : $"WARRANTS: {string.Join(", ", warrants)}";
 
