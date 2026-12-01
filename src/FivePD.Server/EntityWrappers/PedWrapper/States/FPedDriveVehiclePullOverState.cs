@@ -17,13 +17,36 @@ public class FPedDriveVehiclePullOverState : FPedState
         this._cfxService = ServiceLocator.GetService<ICfxService>();
     }
 
-    public override Task Enter()
+    public override async Task Enter()
     {
         Debug.WriteLine($"Ped with network id of {this.FPed.NetworkId} entering FPedDriveVehiclePullOverState.");
         this.FPed.Task.ClearAll();
         this._cfxService.TaskVehicleTempAction(this.FPed.NetworkId, this.FVehicle.NetworkId, 24, int.MaxValue);
-        this.FPed.Task.StandStill(-1);
-        return Task.CompletedTask;
+
+        var vehicle = this.FVehicle.GetUnderlyingVehicle;
+        for (var attempt = 0; attempt < 150 && vehicle is not null && vehicle.Speed > 0.5f; attempt++)
+        {
+            await Task.Delay(100);
+        }
+
+        if (vehicle is null || vehicle.Speed > 0.5f)
+        {
+            Debug.WriteLine($"Vehicle {this.FVehicle.NetworkId} did not reach a safe stop; driver remains inside.");
+            return;
+        }
+
+        this.FPed.Task.LeaveVehicle(vehicle, false);
+
+        for (var attempt = 0; attempt < 50 && this.FPed.Properties.IsInVehicle; attempt++)
+        {
+            await Task.Delay(100);
+        }
+
+        if (!this.FPed.Properties.IsInVehicle)
+        {
+            this.FPed.Task.StandStill(-1);
+            this.FPed.Stopped.Value = true;
+        }
     }
 
     public override Task Exit()
