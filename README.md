@@ -11,6 +11,7 @@ FivePD V2 is a community-maintained FiveM police roleplay resource. This reposit
 - [All releases and previous versions](https://github.com/darthrbrett/fivepd_v2/releases)
 - [Development branch](https://github.com/darthrbrett/fivepd_v2/tree/development/v2-stabilization)
 - [Build and test status](https://github.com/darthrbrett/fivepd_v2/actions)
+- **[FivePD V2 development roadmap](FUTURE-ROADMAP.md)**
 
 ## Installing or updating
 
@@ -51,7 +52,14 @@ These are example defaults, not universal credentials. Change them to match your
 
 ## In-game help
 
-Use `/fpdhelp` in game to display the available FivePD commands. Some administrative commands require the appropriate permissions.
+Use `/fpdhelp` in game to display the available FivePD commands.
+
+Duty controls are also available directly in chat:
+
+- `/fpdonduty` — go on duty (10-8). You must have joined a department first.
+- `/fpdoffduty` — go off duty (10-7).
+
+You can also use the dispatch menu's **10-8** and **10-7** status options. Some administrative commands require the appropriate permissions.
 
 ## Current development focus
 
