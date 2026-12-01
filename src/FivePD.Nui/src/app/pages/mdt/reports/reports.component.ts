@@ -175,6 +175,70 @@ export class ReportsComponent implements OnInit {
     };
   }
 
+
+  private escapePrintValue(value: unknown): string {
+    return String(value ?? '-').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[character]!));
+  }
+
+  private printReport(entity: MappedVariableDataEntity, title: string, prefix: string): void {
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      alert('Please allow pop-ups to print or save reports as PDF.');
+      return;
+    }
+
+    this._variableDataService.getEntity(entity.SetId, entity.Id).subscribe({
+      next: wrapper => {
+        const values = this._variableDataService.mapEntityValues(wrapper)
+          .filter(value => !['UserId', 'SubmitDate'].includes(value.name));
+        const department = (wrapper.entity as any).Department?.Name
+          ?? (this.user as any)?.Department?.Name ?? 'Department not specified';
+        const officer = (wrapper.entity as any).User?.Name
+          ?? (this.user as any)?.Name ?? 'Officer not specified';
+        const reportNumber = `${prefix}-${new Date().getFullYear()}-${String(entity.Id).padStart(6, '0')}`;
+        const rows = values.map(value => {
+          const printable = Array.isArray(value.value)
+            ? value.value.map(item => typeof item === 'string' ? item : item.label).join(', ')
+            : value.value;
+          return `<section class="field"><h3>${this.escapePrintValue(value.name)}</h3><div>${this.escapePrintValue(printable)}</div></section>`;
+        }).join('');
+
+        printWindow.document.open();
+        printWindow.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>${this.escapePrintValue(title)} ${reportNumber}</title>
+<style>
+@page{size:letter;margin:.65in}*{box-sizing:border-box}body{font:12px Arial,Helvetica,sans-serif;color:#18212b;margin:0}
+.masthead{border-bottom:3px solid #24384b;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between}
+.brand{font-size:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.sub,.meta{color:#526273;margin-top:5px}
+.stamp{text-align:right;font-size:10px;color:#526273}.stamp strong{display:block;color:#18212b;font-size:14px;margin:4px 0}
+h1{font-size:19px;text-transform:uppercase;letter-spacing:.7px;margin:18px 0 4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.field{border:1px solid #cbd3dc;padding:9px;break-inside:avoid;min-height:48px}
+.field h3{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:#526273;margin:0 0 6px}
+.field div{white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere}
+.field:nth-last-child(-n+4){grid-column:1/-1}
+.signatures{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;break-inside:avoid}
+.signature{border-top:1px solid #24384b;padding-top:7px;color:#526273;font-size:10px}
+.footer{border-top:1px solid #cbd3dc;margin-top:28px;padding-top:9px;color:#687786;font-size:9px;display:flex;justify-content:space-between}
+@media screen{body{max-width:8.5in;margin:24px auto;padding:28px;box-shadow:0 2px 18px #0002}}
+@media print{.no-print{display:none!important}}
+</style></head><body>
+<header class="masthead"><div><div class="brand">${this.escapePrintValue(department)}</div><div class="sub">Official law-enforcement records</div></div>
+<div class="stamp">REPORT NUMBER<strong>${this.escapePrintValue(reportNumber)}</strong>CONFIDENTIAL • OFFICIAL USE</div></header>
+<h1>${this.escapePrintValue(title)}</h1><div class="meta">Prepared by ${this.escapePrintValue(officer)} • Generated ${new Date().toLocaleString()}</div>
+<div class="fields">${rows}</div>
+<div class="signatures"><div class="signature">Reporting officer signature / date</div><div class="signature">Supervisor review / date</div></div>
+<footer class="footer"><span>${this.escapePrintValue(department)} • Official record</span><span>${this.escapePrintValue(reportNumber)}</span></footer>
+<div class="no-print" style="margin-top:24px"><button onclick="window.print()">Print / Save as PDF</button></div>
+<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));</script>
+</body></html>`);
+        printWindow.document.close();
+      },
+      error: () => printWindow.close(),
+    });
+  }
+
   getArrestReports(): void {
     this._variableDataService.getEntitiesPageable(CoreSetId.ArrestReport, this.arrestReportCollation).subscribe(wrapper => {
       this.arrestReports = wrapper.page;
@@ -217,6 +281,24 @@ export class ReportsComponent implements OnInit {
                   .pipe(this._modal.close())
                   .subscribe();
               }
+            },
+            {
+              type: 'button',
+              label: 'Print / PDF',
+              show: () => true,
+              onClick: entity => this.printReport(entity, 'Traffic Citation', 'TC'),
+            },
+            {
+              type: 'button',
+              label: 'Print / PDF',
+              show: () => true,
+              onClick: entity => this.printReport(entity, 'Incident Report', 'IR'),
+            },
+            {
+              type: 'button',
+              label: 'Print / PDF',
+              show: () => true,
+              onClick: entity => this.printReport(entity, 'Arrest Report', 'AR'),
             },
             {
               type: 'button',
