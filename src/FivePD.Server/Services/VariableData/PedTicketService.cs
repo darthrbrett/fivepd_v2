@@ -42,7 +42,7 @@ public class PedTicketService : VariableDataBaseService<PedTicketSet>
                 {
                     Items = this._configService.Citations.Where(x => x.Enabled).ToDictionary(
                         x => x.Id,
-                        x => $"{x.Code} - {x.Name} (${x.Fine})"),
+                        x => $"{x.Code} - {x.Name} (${x.Fine}; {x.SurchargePercent}%; ${x.CourtCost} court cost)"),
                 },
             },
             new()
@@ -62,9 +62,38 @@ public class PedTicketService : VariableDataBaseService<PedTicketSet>
             new()
             {
                 Name = "Fine",
-                Label = "Fine",
+                Label = "Base scheduled fine ($)",
                 DataType = VariableDataType.Integer,
                 Required = true,
+                Readonly = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "Surcharge",
+                Label = "15% crime services surcharge",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                Readonly = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "CourtCosts",
+                Label = "Scheduled-violation court cost",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                Readonly = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "TotalFine",
+                Label = "Total amount due",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                Readonly = true,
+                ShowInGrid = true,
             },
         };
     }
