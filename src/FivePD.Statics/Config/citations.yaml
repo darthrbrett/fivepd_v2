@@ -1,72 +1,314 @@
-# Starter traffic citation catalog. Customize amounts and descriptions for your server.
-# Set Enabled to false to hide an entry from the MDT citation selector.
+# Iowa traffic citation catalog - July 2026 Compendium of Scheduled Violations
+# and Scheduled Fines. Fine is the scheduled base fine only.
+# Iowa's 15% crime-services surcharge and $55 scheduled-violation court cost
+# are NOT included in Fine and are NOT currently calculated by FivePD.
+# Work-zone, school-bus, accident, repeat-offense, and court-appearance rules
+# can change the applicable penalty; consult the Compendium and Iowa Code.
 - Id: 101
-  Code: VC-001
-  Name: Speeding
-  Category: Moving Violation
-  Fine: 250
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 1 to 5 MPH Over"
+  Category: "Moving Violation"
+  Fine: 30
   JailTimeMinutes: 0
   Enabled: true
 - Id: 102
-  Code: VC-002
-  Name: Reckless Driving
-  Category: Moving Violation
-  Fine: 750
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 6 to 10 MPH Over"
+  Category: "Moving Violation"
+  Fine: 55
   JailTimeMinutes: 0
   Enabled: true
 - Id: 103
-  Code: VC-003
-  Name: Failure to Stop at Red Light
-  Category: Moving Violation
-  Fine: 200
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 11 to 15 MPH Over"
+  Category: "Moving Violation"
+  Fine: 105
   JailTimeMinutes: 0
   Enabled: true
 - Id: 104
-  Code: VC-004
-  Name: Failure to Stop at Stop Sign
-  Category: Moving Violation
-  Fine: 150
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 16 to 20 MPH Over"
+  Category: "Moving Violation"
+  Fine: 120
   JailTimeMinutes: 0
   Enabled: true
 - Id: 105
-  Code: VC-005
-  Name: Unsafe Lane Change
-  Category: Moving Violation
-  Fine: 175
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 21+ MPH Over (Base $140; add $5 per MPH over 20)"
+  Category: "Moving Violation"
+  Fine: 140
   JailTimeMinutes: 0
   Enabled: true
 - Id: 106
-  Code: VC-006
-  Name: Driving Without a License
-  Category: License Violation
-  Fine: 500
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - Road Work Zone (1 to 10 MPH Over)"
+  Category: "Work Zone Moving Violation"
+  Fine: 195
   JailTimeMinutes: 0
   Enabled: true
 - Id: 107
-  Code: VC-007
-  Name: Expired Registration
-  Category: Equipment / Documentation
-  Fine: 150
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - Road Work Zone (11 to 20 MPH Over)"
+  Category: "Work Zone Moving Violation"
+  Fine: 390
   JailTimeMinutes: 0
   Enabled: true
 - Id: 108
-  Code: VC-008
-  Name: No Proof of Insurance
-  Category: Equipment / Documentation
-  Fine: 200
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - Road Work Zone (21 to 25 MPH Over)"
+  Category: "Work Zone Moving Violation"
+  Fine: 645
   JailTimeMinutes: 0
   Enabled: true
 - Id: 109
-  Code: VC-009
-  Name: Illegal Parking
-  Category: Parking Violation
-  Fine: 100
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - Road Work Zone (More Than 25 MPH Over)"
+  Category: "Work Zone Moving Violation"
+  Fine: 1285
   JailTimeMinutes: 0
   Enabled: true
 - Id: 110
-  Code: VC-010
-  Name: Vehicle Equipment Violation
-  Category: Equipment / Documentation
-  Fine: 125
+  Code: "Iowa Code §321.17"
+  Name: "Operating a Non-Registered Vehicle"
+  Category: "Registration"
+  Fine: 70
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 111
+  Code: "Iowa Code §321.20B"
+  Name: "Failure to Prove Financial Liability Coverage - No Accident"
+  Category: "Insurance"
+  Fine: 325
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 112
+  Code: "Iowa Code §321.20B"
+  Name: "Failure to Prove Financial Liability Coverage - Accident"
+  Category: "Insurance"
+  Fine: 645
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 113
+  Code: "Iowa Code §321.32"
+  Name: "Failure to Carry Registration Card"
+  Category: "Registration"
+  Fine: 30
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 114
+  Code: "Iowa Code §321.34"
+  Name: "Registration Violation"
+  Category: "Registration"
+  Fine: 30
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 115
+  Code: "Iowa Code §321.37"
+  Name: "Failure to Display Registration Plate"
+  Category: "Registration"
+  Fine: 30
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 116
+  Code: "Iowa Code §321.38"
+  Name: "Failure to Maintain Registration Plate"
+  Category: "Registration"
+  Fine: 30
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 117
+  Code: "Iowa Code §321.174"
+  Name: "Operating Without a Valid Driver's License or Permit"
+  Category: "License"
+  Fine: 260
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 118
+  Code: "Iowa Code §321.180"
+  Name: "Violation of Instruction Permit"
+  Category: "License"
+  Fine: 70
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 119
+  Code: "Iowa Code §321.180B"
+  Name: "Violation of Graduated Driver's License Conditions"
+  Category: "License"
+  Fine: 70
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 120
+  Code: "Iowa Code §321.193"
+  Name: "Violation of Restricted License Conditions"
+  Category: "License"
+  Fine: 70
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 121
+  Code: "Iowa Code §321.216"
+  Name: "Unlawful Use of Driver's License or ID"
+  Category: "License"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 122
+  Code: "Iowa Code §321.229"
+  Name: "Failure to Comply with Order of Peace Officer"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 123
+  Code: "Iowa Code §321.256"
+  Name: "Failure to Obey Traffic Control Device"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 124
+  Code: "Iowa Code §321.257(2)(a)"
+  Name: "Failure to Stop for Steady Red Signal"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 125
+  Code: "Iowa Code §321.262"
+  Name: "Leaving Scene of Property-Damage Accident"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 126
+  Code: "Iowa Code §321.264"
+  Name: "Striking Unattended Vehicle and Leaving Scene"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 127
+  Code: "Iowa Code §321.276"
+  Name: "Use of Electronic Communications Device While Driving"
+  Category: "Moving Violation"
+  Fine: 100
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 128
+  Code: "Iowa Code §321.277A"
+  Name: "Careless Driving"
+  Category: "Moving Violation"
+  Fine: 50
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 129
+  Code: "Iowa Code §321.288"
+  Name: "Failure to Maintain Control / Reduce Speed"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 130
+  Code: "Iowa Code §321.294"
+  Name: "Failure to Maintain Minimum Speed"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 131
+  Code: "Iowa Code §321.295"
+  Name: "Excessive Speed on Bridge"
+  Category: "Moving Violation"
+  Fine: 70
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 132
+  Code: "Iowa Code §321.297"
+  Name: "Driving on Wrong Side of Two-Way Highway"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 133
+  Code: "Iowa Code §321.303"
+  Name: "Unsafe Passing"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 134
+  Code: "Iowa Code §321.306(1)"
+  Name: "Improper Lane Change"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 135
+  Code: "Iowa Code §321.307"
+  Name: "Following Too Closely"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 136
+  Code: "Iowa Code §321.311"
+  Name: "Turning from Improper Lane"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 137
+  Code: "Iowa Code §321.312"
+  Name: "Improper U-Turn on Curve or Hill"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 138
+  Code: "Iowa Code §321.314"
+  Name: "Unsafe Turn or Failure to Signal"
+  Category: "Moving Violation"
+  Fine: 135
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 139
+  Code: "Iowa Code §321.315"
+  Name: "Failure to Give Continuous Turn Signal"
+  Category: "Moving Violation"
+  Fine: 50
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 140
+  Code: "Iowa Code §321.316"
+  Name: "Failure to Signal Stop or Rapid Deceleration"
+  Category: "Moving Violation"
+  Fine: 50
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 141
+  Code: "Iowa Code §321.317"
+  Name: "Signal Light Requirement"
+  Category: "Equipment"
+  Fine: 30
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 142
+  Code: "Iowa Code §321.318"
+  Name: "Incorrect Hand Signal"
+  Category: "Moving Violation"
+  Fine: 50
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 143
+  Code: "Iowa Code §321.284"
+  Name: "Open Container - Driver 21 or Older"
+  Category: "Alcohol-Related"
+  Fine: 260
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 144
+  Code: "Iowa Code §321.284A"
+  Name: "Open Container - Passenger 21 or Older"
+  Category: "Alcohol-Related"
+  Fine: 260
   JailTimeMinutes: 0
   Enabled: true
