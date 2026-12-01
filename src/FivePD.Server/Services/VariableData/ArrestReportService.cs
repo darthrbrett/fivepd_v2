@@ -33,8 +33,31 @@ public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
             new CoreAttributes.PedHistoryIds(new CoreAttributes.Options { Required = true }),
             new()
             {
+                Name = "ArrestDate",
+                Label = "Date of arrest",
+                DataType = VariableDataType.Date,
+                Required = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "ArrestTime",
+                Label = "Time of arrest",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "ArrestLocation",
+                Label = "Location of arrest",
+                DataType = VariableDataType.LongString,
+                Required = true,
+            },
+            new()
+            {
                 Name = "ChargeIds",
-                Label = "Charges",
+                Label = "Criminal charges",
                 DataType = VariableDataType.IntegerList,
                 Required = true,
                 ShowInGrid = true,
@@ -44,14 +67,6 @@ public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
                         x => x.Id,
                         x => $"{x.Code} - {x.Name} (${x.Fine}, {x.JailTimeMinutes} min)"),
                 },
-            },
-            new()
-            {
-                Name = "ArrestDate",
-                Label = "Date of arrest",
-                DataType = VariableDataType.Date,
-                Required = true,
-                ShowInGrid = true,
             },
             new()
             {
@@ -73,8 +88,43 @@ public class ArrestReportService : VariableDataBaseService<ArrestReportSet>
             },
             new()
             {
+                Name = "ProbableCause",
+                Label = "Probable cause for arrest",
+                DataType = VariableDataType.LongString,
+                Required = true,
+            },
+            new()
+            {
+                Name = "ArrestCircumstances",
+                Label = "Circumstances of arrest",
+                DataType = VariableDataType.LongString,
+                Required = false,
+            },
+            new()
+            {
+                Name = "EvidenceSummary",
+                Label = "Evidence and property collected",
+                DataType = VariableDataType.LongString,
+                Required = false,
+            },
+            new()
+            {
+                Name = "WitnessSummary",
+                Label = "Witnesses and statements",
+                DataType = VariableDataType.LongString,
+                Required = false,
+            },
+            new()
+            {
+                Name = "ArrestDisposition",
+                Label = "Arrest disposition / custody transfer",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+            },
+            new()
+            {
                 Name = "Narrative",
-                Label = "Narrative",
+                Label = "Officer narrative",
                 DataType = VariableDataType.LongString,
                 Required = true,
             },
