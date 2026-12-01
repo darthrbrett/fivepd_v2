@@ -1,72 +1,146 @@
-# Starter criminal charge catalog. Customize names, codes, fines, and jail time for your server.
-# Set Enabled to false to hide an entry from the MDT charge selector.
+# Iowa criminal charge catalog - Iowa Code 2026.
+# Categories identify the statutory offense level; some offenses have different
+# levels based on injury, value, weapon use, prior convictions, or other facts.
+# Fine and JailTimeMinutes are FivePD gameplay defaults, NOT statutory penalties.
+# Adjust these gameplay values for your server. Statute citations are provided
+# in Code and Name. Verify the applicable subsection and facts before charging.
 - Id: 1
-  Code: PC-001
-  Name: Disorderly Conduct
-  Category: Misdemeanor
+  Code: "Iowa Code §723.4"
+  Name: "Disorderly Conduct"
+  Category: "Simple Misdemeanor"
   Fine: 250
   JailTimeMinutes: 5
   Enabled: true
 - Id: 2
-  Code: PC-002
-  Name: Trespassing
-  Category: Misdemeanor
-  Fine: 350
+  Code: "Iowa Code §716.7"
+  Name: "Criminal Trespass"
+  Category: "Generally Simple Misdemeanor"
+  Fine: 300
   JailTimeMinutes: 10
   Enabled: true
 - Id: 3
-  Code: PC-003
-  Name: Resisting Arrest
-  Category: Misdemeanor
-  Fine: 500
-  JailTimeMinutes: 15
+  Code: "Iowa Code §719.1"
+  Name: "Interference with Official Acts"
+  Category: "Simple Misdemeanor"
+  Fine: 400
+  JailTimeMinutes: 10
   Enabled: true
 - Id: 4
-  Code: PC-004
-  Name: Possession of Controlled Substance
-  Category: Felony
-  Fine: 1500
-  JailTimeMinutes: 30
+  Code: "Iowa Code §708.2(7)"
+  Name: "Assault - No Bodily Injury / No Aggravating Factor"
+  Category: "Simple Misdemeanor"
+  Fine: 350
+  JailTimeMinutes: 10
   Enabled: true
 - Id: 5
-  Code: PC-005
-  Name: Assault
-  Category: Felony
-  Fine: 2000
-  JailTimeMinutes: 30
+  Code: "Iowa Code §708.2(2)"
+  Name: "Assault Causing Bodily Injury or Mental Illness"
+  Category: "Serious Misdemeanor"
+  Fine: 650
+  JailTimeMinutes: 20
   Enabled: true
 - Id: 6
-  Code: PC-006
-  Name: Aggravated Assault
-  Category: Felony
-  Fine: 3500
-  JailTimeMinutes: 45
+  Code: "Iowa Code §708.2(1) or (3)"
+  Name: "Aggravated Assault - Serious Injury Intent or Dangerous Weapon"
+  Category: "Aggravated Misdemeanor"
+  Fine: 1000
+  JailTimeMinutes: 30
   Enabled: true
 - Id: 7
-  Code: PC-007
-  Name: Robbery
-  Category: Felony
+  Code: "Iowa Code §708.4"
+  Name: "Willful Injury"
+  Category: "Class C or D Felony - Depends on Injury"
+  Fine: 2500
+  JailTimeMinutes: 45
+  Enabled: true
+- Id: 8
+  Code: "Iowa Code §711.2"
+  Name: "Robbery in the First Degree"
+  Category: "Class B Felony"
   Fine: 5000
   JailTimeMinutes: 60
   Enabled: true
-- Id: 8
-  Code: PC-008
-  Name: Grand Theft Auto
-  Category: Felony
-  Fine: 4500
-  JailTimeMinutes: 45
-  Enabled: true
 - Id: 9
-  Code: PC-009
-  Name: Evading Police
-  Category: Felony
-  Fine: 3000
-  JailTimeMinutes: 30
+  Code: "Iowa Code §711.3"
+  Name: "Robbery in the Second Degree"
+  Category: "Class C Felony"
+  Fine: 4000
+  JailTimeMinutes: 50
   Enabled: true
 - Id: 10
-  Code: PC-010
-  Name: Homicide
-  Category: Felony
+  Code: "Iowa Code §711.3A"
+  Name: "Robbery in the Third Degree"
+  Category: "Class D Felony"
+  Fine: 3000
+  JailTimeMinutes: 40
+  Enabled: true
+- Id: 11
+  Code: "Iowa Code §713.3"
+  Name: "Burglary in the First Degree"
+  Category: "Class B Felony"
+  Fine: 5000
+  JailTimeMinutes: 60
+  Enabled: true
+- Id: 12
+  Code: "Iowa Code §713.4"
+  Name: "Burglary in the Second Degree"
+  Category: "Class C Felony"
+  Fine: 4000
+  JailTimeMinutes: 50
+  Enabled: true
+- Id: 13
+  Code: "Iowa Code §713.5"
+  Name: "Burglary in the Third Degree"
+  Category: "Class D Felony"
+  Fine: 3000
+  JailTimeMinutes: 40
+  Enabled: true
+- Id: 14
+  Code: "Iowa Code §707.2"
+  Name: "Murder in the First Degree"
+  Category: "Class A Felony"
   Fine: 10000
   JailTimeMinutes: 120
+  Enabled: true
+- Id: 15
+  Code: "Iowa Code §707.3"
+  Name: "Murder in the Second Degree"
+  Category: "Class B Felony"
+  Fine: 9000
+  JailTimeMinutes: 100
+  Enabled: true
+- Id: 16
+  Code: "Iowa Code §707.4"
+  Name: "Manslaughter"
+  Category: "Class C or D Felony - Depends on Offense"
+  Fine: 7000
+  JailTimeMinutes: 90
+  Enabled: true
+- Id: 17
+  Code: "Iowa Code §321J.2"
+  Name: "Operating While Intoxicated - First Offense"
+  Category: "Serious Misdemeanor"
+  Fine: 1000
+  JailTimeMinutes: 20
+  Enabled: true
+- Id: 18
+  Code: "Iowa Code §321J.2"
+  Name: "Operating While Intoxicated - Second Offense"
+  Category: "Aggravated Misdemeanor"
+  Fine: 2000
+  JailTimeMinutes: 35
+  Enabled: true
+- Id: 19
+  Code: "Iowa Code §321J.2"
+  Name: "Operating While Intoxicated - Third or Subsequent Offense"
+  Category: "Class D Felony"
+  Fine: 3500
+  JailTimeMinutes: 50
+  Enabled: true
+- Id: 20
+  Code: "Iowa Code §124.401(5)"
+  Name: "Possession of a Controlled Substance"
+  Category: "Generally Serious Misdemeanor - Prior Offenses May Enhance"
+  Fine: 1000
+  JailTimeMinutes: 25
   Enabled: true
