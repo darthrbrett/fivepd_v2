@@ -127,6 +127,7 @@ internal class PedService : IPedService, IOnInit
             Cfx.API.SetEnableHandcuffs(ped.Handle, false);
             Cfx.API.SetPedCanPlayGestureAnims(ped.Handle, true);
             Cfx.API.SetBlockingOfNonTemporaryEvents(ped.Handle, false);
+            Cfx.API.ResetPedMovementClipset(ped.Handle, 0.25f);
             Cfx.API.ClearPedTasks(ped.Handle);
             return;
         }
@@ -140,7 +141,50 @@ internal class PedService : IPedService, IOnInit
         Cfx.API.SetBlockingOfNonTemporaryEvents(ped.Handle, true);
         Cfx.API.SetPedFleeAttributes(ped.Handle, 0, false);
         Cfx.API.ClearPedTasks(ped.Handle);
-        Cfx.API.TaskStandStill(ped.Handle, -1);
+        Cfx.API.TaskPlayAnim(ped.Handle, "mp_arresting", "idle", 8f, -8f, -1, 49, 0f, false, false, false);
+        Cfx.API.SetPedKeepTask(ped.Handle, true);
+    }
+
+    /// <inheritdoc />
+    public async Task SetEscortAsync(Ped ped, bool escorting)
+    {
+        if (ped is null || !ped.Exists() || ped.IsDead || ped.IsPlayer ||
+            !Cfx.API.NetworkGetEntityIsNetworked(ped.Handle) || !ped.IsCuffed)
+        {
+            return;
+        }
+
+        Cfx.API.NetworkRequestControlOfEntity(ped.Handle);
+        for (var attempt = 0; attempt < 40 && !Cfx.API.NetworkHasControlOfEntity(ped.Handle); attempt++)
+        {
+            await BaseScript.Delay(50);
+            Cfx.API.NetworkRequestControlOfEntity(ped.Handle);
+        }
+
+        if (!Cfx.API.NetworkHasControlOfEntity(ped.Handle))
+        {
+            return;
+        }
+
+        Cfx.API.ClearPedTasks(ped.Handle);
+        if (escorting)
+        {
+            const string movementSet = "move_m@prisoner_cuffed";
+            Cfx.API.RequestAnimSet(movementSet);
+            while (!Cfx.API.HasAnimSetLoaded(movementSet))
+            {
+                await BaseScript.Delay(10);
+            }
+
+            Cfx.API.SetPedMovementClipset(ped.Handle, movementSet, 0.25f);
+            Cfx.API.TaskFollowToOffsetOfEntity(ped.Handle, Game.PlayerPed.Handle, 0f, -0.65f, 0f, 1f, -1, 0.5f, true);
+        }
+        else
+        {
+            Cfx.API.TaskStandStill(ped.Handle, -1);
+            Cfx.API.TaskPlayAnim(ped.Handle, "mp_arresting", "idle", 8f, -8f, -1, 49, 0f, false, false, false);
+        }
+
         Cfx.API.SetPedKeepTask(ped.Handle, true);
     }
 
