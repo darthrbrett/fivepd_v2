@@ -105,9 +105,9 @@ internal class PedService : IPedService, IOnInit
 
         if (ped.IsCuffed)
         {
-            Game.PlayerPed.Task.PlayAnimation(animationDictionary, "cop_p2_back_left", 8f, -8f, 2500, AnimationFlags.UpperBodyOnly, 0f);
-            ped.Task.PlayAnimation(animationDictionary, "crook_p2_back_left", 8f, -8f, 2500, AnimationFlags.UpperBodyOnly, 0f);
-            await BaseScript.Delay(1800);
+            await Task.WhenAll(
+                Game.PlayerPed.Task.PlayAnimation(animationDictionary, "cop_p2_back_left", 8f, -8f, 2500, AnimationFlags.UpperBodyOnly, 0f),
+                ped.Task.PlayAnimation(animationDictionary, "crook_p2_back_left", 8f, -8f, 2500, AnimationFlags.UpperBodyOnly, 0f));
 
             Cfx.API.SetEnableHandcuffs(ped.Handle, false);
             Cfx.API.SetPedCanPlayGestureAnims(ped.Handle, true);
@@ -116,9 +116,9 @@ internal class PedService : IPedService, IOnInit
             return;
         }
 
-        Game.PlayerPed.Task.PlayAnimation(animationDictionary, "cop_p2_back_left", 8f, -8f, 3000, AnimationFlags.UpperBodyOnly, 0f);
-        ped.Task.PlayAnimation(animationDictionary, "crook_p2_back_left", 8f, -8f, 3000, AnimationFlags.UpperBodyOnly, 0f);
-        await BaseScript.Delay(2600);
+        await Task.WhenAll(
+            Game.PlayerPed.Task.PlayAnimation(animationDictionary, "cop_p2_back_left", 8f, -8f, 3000, AnimationFlags.UpperBodyOnly, 0f),
+            ped.Task.PlayAnimation(animationDictionary, "crook_p2_back_left", 8f, -8f, 3000, AnimationFlags.UpperBodyOnly, 0f));
 
         Cfx.API.SetEnableHandcuffs(ped.Handle, true);
         Cfx.API.SetPedCanPlayGestureAnims(ped.Handle, false);
