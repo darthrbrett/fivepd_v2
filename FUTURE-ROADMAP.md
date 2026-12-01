@@ -61,7 +61,20 @@ These are the near-term priorities before expanding into larger systems.
 - Text-only fallback so voice services are never required to use core FivePD features.
 - Server-owner controls for enabling, disabling, and configuring voice features.
 
-### 5. AI patrol units
+### 5. Ped interaction and interview system
+
+**Status:** Planned
+
+- Add a dedicated nearby-ped interaction flow with a clear talk/interview prompt.
+- Provide selectable questions for identification, destination, activity, and witnessed events.
+- Use contextual, varied built-in responses based on the ped's cooperation, demeanor, and the active callout; do not require an external AI service.
+- Support suspect questioning during callouts, including follow-up questions and inconsistent statements.
+- Allow peds to cooperate, become nervous, refuse to answer, provide misleading answers, or flee where appropriate.
+- Record statements and interview outcomes so officers can attach them to incident reports and the MDT.
+- Keep searches, consent, detention, and arrest as distinct actions with appropriate gameplay rules.
+- Consider optional AI-generated dialogue as a later enhancement, with a reliable built-in dialogue fallback and server-owner controls.
+
+### 6. AI patrol units
 
 **Status:** Long-term idea
 
