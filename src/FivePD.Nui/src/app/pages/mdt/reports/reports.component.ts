@@ -191,8 +191,11 @@ export class ReportsComponent implements OnInit {
 
     this._variableDataService.getEntity(entity.SetId, entity.Id).subscribe({
       next: wrapper => {
+        const hiddenLabels = new Set(wrapper.attributes
+          .filter(attribute => attribute.Hidden || ['UserId', 'SubmitDate'].includes(attribute.Name))
+          .map(attribute => attribute.Label));
         const values = this._variableDataService.mapEntityValues(wrapper)
-          .filter(value => !['UserId', 'SubmitDate'].includes(value.name));
+          .filter(value => !hiddenLabels.has(value.name));
         const department = (wrapper.entity as any).Department?.Name
           ?? (this.user as any)?.Department?.Name ?? 'Department not specified';
         const officer = (wrapper.entity as any).User?.Name
