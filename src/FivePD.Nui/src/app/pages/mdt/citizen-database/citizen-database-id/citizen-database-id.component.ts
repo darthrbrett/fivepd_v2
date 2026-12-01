@@ -170,7 +170,7 @@ export class CitizenDatabaseIdComponent {
     if (setId === CoreSetId.PedTicket) {
       const citationDetails = selectedLabels
         .map(label => {
-          const match = label.match(/\\(\\$(\\d+);\\s*(\\d+(?:\\.\\d+)?)%;\\s*\\$(\\d+(?:\\.\\d+)?) court cost\\)/);
+          const match = label.match(/\(\$(\d+);\s*(\d+(?:\.\d+)?)%;\s*\$(\d+(?:\.\d+)?) court cost\)/);
           return match
             ? {fine: Number(match[1]), surchargePercent: Number(match[2]), courtCost: Number(match[3])}
             : null;
@@ -185,7 +185,7 @@ export class CitizenDatabaseIdComponent {
 
       return {
         ...values,
-        Offense: selectedLabels.map(label => label.replace(/\\s*\\(\\$\\d+;.*\\)$/, '')).join('; '),
+        Offense: selectedLabels.map(label => label.replace(/\s*\(\$\d+;.*\)$/, '')).join('; '),
         Fine: baseFine,
         Surcharge: currency(surcharge),
         CourtCosts: currency(courtCost),
