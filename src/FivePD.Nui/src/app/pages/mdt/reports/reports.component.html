@@ -8,6 +8,12 @@
   (onCollationChange)="onArrestReportCollationChange($event)"/>
 
 <app-grid
+  [title]="'LABEL.TICKET.PLURAL' | translate"
+  [data]="tickets"
+  [columns]="ticketColumns"
+  (onCollationChange)="onTicketCollationChange($event)"/>
+
+<app-grid
   [title]="'LABEL.INCIDENT_REPORT.PLURAL' | translate"
   [buttons]="incidentReportButtons"
   [data]="incidentReports"
