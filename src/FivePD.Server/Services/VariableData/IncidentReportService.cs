@@ -27,10 +27,63 @@ public class IncidentReportService : VariableDataBaseService<IncidentReportSet>
             new CoreAttributes.IncidentHistoryId(new CoreAttributes.Options { Required = true }),
             new()
             {
-                Name = "Description",
-                Label = "Description",
+                Name = "IncidentDate",
+                Label = "Date of incident",
+                DataType = VariableDataType.Date,
+                Required = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "IncidentTime",
+                Label = "Time of incident",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "IncidentType",
+                Label = "Incident type",
+                DataType = VariableDataType.ShortString,
+                Required = true,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "Location",
+                Label = "Incident location",
                 DataType = VariableDataType.LongString,
                 Required = true,
+            },
+            new()
+            {
+                Name = "Disposition",
+                Label = "Incident disposition",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "Description",
+                Label = "Incident narrative / actions taken",
+                DataType = VariableDataType.LongString,
+                Required = true,
+            },
+            new()
+            {
+                Name = "EvidenceSummary",
+                Label = "Evidence / property",
+                DataType = VariableDataType.LongString,
+                Required = false,
+            },
+            new()
+            {
+                Name = "WitnessSummary",
+                Label = "Witnesses / involved parties",
+                DataType = VariableDataType.LongString,
+                Required = false,
             },
         };
     }
