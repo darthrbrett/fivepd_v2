@@ -103,9 +103,11 @@ public class PedService : IPedService, IOnInit, IOnDestroy
 
     private void GetPedIdentity([FromSource] Player player, int networkId)
     {
-        if (player?.Character is null || !this._pedStorageService.InternalPeds.TryGetValue(networkId, out var fPed) ||
-            fPed.PedDataId <= 0 || fPed.GetUnderlyingPed is not Ped ped ||
-            !ped.IsInRangeOf(player.Character.Position, 3f))
+        if (player?.Character is null ||
+            !this._pedStorageService.InternalPeds.TryGetValue(networkId, out var fPed) ||
+            fPed.PedDataId <= 0 ||
+            fPed.GetUnderlyingPed is not Ped ped ||
+            World.GetDistance(ped.Position, player.Character.Position) > 3f)
         {
             player?.TriggerEvent(Events.Ped.IdentityResult, JsonConvert.SerializeObject(new { Success = false }));
             return;
