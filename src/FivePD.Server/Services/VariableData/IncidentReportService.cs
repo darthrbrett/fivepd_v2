@@ -51,6 +51,22 @@ public class IncidentReportService : VariableDataBaseService<IncidentReportSet>
             },
             new()
             {
+                Name = "VehiclePlate",
+                Label = "Vehicle license plate",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
+                Name = "VehicleDescription",
+                Label = "Vehicle description",
+                DataType = VariableDataType.ShortString,
+                Required = false,
+                ShowInGrid = true,
+            },
+            new()
+            {
                 Name = "Location",
                 Label = "Incident location",
                 DataType = VariableDataType.LongString,
