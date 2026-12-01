@@ -42,7 +42,7 @@
   Enabled: true
 - Id: 105
   Code: "Iowa Code §321.285"
-  Name: "Speeding - 21+ MPH Over (Base $140; add $5 per MPH over 20)"
+  Name: "Speeding - 21 MPH Over"
   Category: "Moving Violation"
   Fine: 140
   SurchargePercent: 15
@@ -396,6 +396,267 @@
   Name: "Open Container - Passenger 21 or Older"
   Category: "Alcohol-Related"
   Fine: 260
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 145
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 22 MPH Over"
+  Category: "Moving Violation"
+  Fine: 145
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 146
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 23 MPH Over"
+  Category: "Moving Violation"
+  Fine: 150
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 147
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 24 MPH Over"
+  Category: "Moving Violation"
+  Fine: 155
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 148
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 25 MPH Over"
+  Category: "Moving Violation"
+  Fine: 160
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 149
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 26 MPH Over"
+  Category: "Moving Violation"
+  Fine: 165
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 150
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 27 MPH Over"
+  Category: "Moving Violation"
+  Fine: 170
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 151
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 28 MPH Over"
+  Category: "Moving Violation"
+  Fine: 175
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 152
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 29 MPH Over"
+  Category: "Moving Violation"
+  Fine: 180
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 153
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 30 MPH Over"
+  Category: "Moving Violation"
+  Fine: 185
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 154
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 31 MPH Over"
+  Category: "Moving Violation"
+  Fine: 190
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 155
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 32 MPH Over"
+  Category: "Moving Violation"
+  Fine: 195
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 156
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 33 MPH Over"
+  Category: "Moving Violation"
+  Fine: 200
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 157
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 34 MPH Over"
+  Category: "Moving Violation"
+  Fine: 205
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 158
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 35 MPH Over"
+  Category: "Moving Violation"
+  Fine: 210
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 159
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 36 MPH Over"
+  Category: "Moving Violation"
+  Fine: 215
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 160
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 37 MPH Over"
+  Category: "Moving Violation"
+  Fine: 220
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 161
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 38 MPH Over"
+  Category: "Moving Violation"
+  Fine: 225
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 162
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 39 MPH Over"
+  Category: "Moving Violation"
+  Fine: 230
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 163
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 40 MPH Over"
+  Category: "Moving Violation"
+  Fine: 235
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 164
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 41 MPH Over"
+  Category: "Moving Violation"
+  Fine: 240
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 165
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 42 MPH Over"
+  Category: "Moving Violation"
+  Fine: 245
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 166
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 43 MPH Over"
+  Category: "Moving Violation"
+  Fine: 250
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 167
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 44 MPH Over"
+  Category: "Moving Violation"
+  Fine: 255
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 168
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 45 MPH Over"
+  Category: "Moving Violation"
+  Fine: 260
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 169
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 46 MPH Over"
+  Category: "Moving Violation"
+  Fine: 265
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 170
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 47 MPH Over"
+  Category: "Moving Violation"
+  Fine: 270
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 171
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 48 MPH Over"
+  Category: "Moving Violation"
+  Fine: 275
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 172
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 49 MPH Over"
+  Category: "Moving Violation"
+  Fine: 280
+  SurchargePercent: 15
+  CourtCost: 55
+  JailTimeMinutes: 0
+  Enabled: true
+- Id: 173
+  Code: "Iowa Code §321.285"
+  Name: "Speeding - 50 MPH Over"
+  Category: "Moving Violation"
+  Fine: 285
   SurchargePercent: 15
   CourtCost: 55
   JailTimeMinutes: 0
