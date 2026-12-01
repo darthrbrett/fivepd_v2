@@ -121,13 +121,26 @@ public class VehicleService : IVehicleService, IOnInit
     private void GetAllPageableUI([FromSource] Player player, string guid, string serializedRequest)
     {
         var request = JsonConvert.DeserializeObject<VehicleHistoryGetAllRequest>(serializedRequest);
+        var filters = request.Filters;
+        var licensePlate = filters.LicensePlate?.Trim();
+        var color = filters.Color?.Trim();
+        var brand = filters.Brand?.Trim();
+
         var page = this._vehicleDataRepository.Paginate(
-            request.Page,
+            Math.Max(1, request.Page),
             b => b
-                .If(!string.IsNullOrEmpty(request.Filters.LicensePlate), x => x.WhereContains("LicensePlate", request.Filters.LicensePlate))
-                .If(!string.IsNullOrEmpty(request.Filters.Color), x => x.WhereContains("Color", request.Filters.Color))
-                .If(!string.IsNullOrEmpty(request.Filters.Brand), x => x.WhereContains("Brand", request.Filters.Brand)));
-        
+                .If(!string.IsNullOrWhiteSpace(licensePlate), x => x.WhereContains("LicensePlate", licensePlate))
+                .If(!string.IsNullOrWhiteSpace(color), x => x.WhereContains("Color", color))
+                .If(!string.IsNullOrWhiteSpace(brand), x => x.WhereContains("Brand", brand)));
+
+        // Do not run the related-data query with an empty ID set. WhereIn intentionally
+        // ignores empty collections, which would otherwise return every vehicle record.
+        if (page.Items is null || !page.Items.Any())
+        {
+            this._networkEventService.TriggerEventSerialized(player, guid, page);
+            return;
+        }
+
         var builderResult = SqlBuilder
             .From($"{TableNames.VehicleData} vd")
             .Select("vd.*", typeof(VehicleData))
